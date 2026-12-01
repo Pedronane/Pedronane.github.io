@@ -88,10 +88,18 @@ $$
 
 La dimostrazione è lasciata come esercizio.
 
+**Leggila così**
+- $f, g$: due funzioni qualsiasi che in $x_0$ hanno derivata.
+- $a, b$: due numeri fissi, le costanti davanti.
+- $af + bg$: la funzione che moltiplica $f$ per $a$, $g$ per $b$, e somma i due risultati.
+- La tesi: per derivarla si derivano i pezzi uno alla volta e i numeri davanti restano dove sono.
+
 **Esempio del prof.** $D[3e^x - 2\cos x]$, con $a = 3$, $f(x) = e^x$, $b = -2$, $g(x) = \cos x$:
-$$
-D[3e^x - 2\cos x] = 3e^x - 2(-\sin x) = 3e^x + 2\sin x.
-$$
+- $f'(x) = e^x$ e $g'(x) = -\sin x$ (tabella delle derivate elementari);
+- quindi $D[3e^x - 2\cos x] = 3e^x - 2(-\sin x) = 3e^x + 2\sin x$.
+
+> [!question]- Prova: quanto vale $D[5x^2 + 4\sin x]$?
+> $5 \cdot 2x + 4\cos x = 10x + 4\cos x$.
 
 ### Regola di Leibniz, il prodotto (slide 19)
 

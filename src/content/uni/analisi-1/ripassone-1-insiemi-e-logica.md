@@ -220,7 +220,8 @@ La negazione della proposizione «la successione $a_n$ diverge a $+\infty$ per $
 - d) $\exists M > 0 : \forall k \in \mathbb{N},\ \exists n_k \ge k : a_{n_k} < M$
 
 > [!example]- Soluzione
-> **d**. *(la chiave dà solo la risposta)*
+> **d**. *(la chiave dà solo la risposta; il ragionamento è mio)*
+> $a_n \to +\infty$ significa $\forall M > 0\ \exists k \in \mathbb{N} : \forall n \geq k,\ a_n > M$. Si nega scambiando i quantificatori e negando la proprietà finale (regole del libro, p.13): $\exists M > 0 : \forall k\ \exists n \geq k : a_n \leq M$. La d scrive $a_{n_k} < M$ invece di $\leq M$: coincide con la negazione se la definizione usa $a_n \geq M$, ed è comunque l'unica che ha la struttura giusta. La a dice «limitata superiormente», la b è troppo debole (un solo $n$), la c ha $\forall M$ al posto di $\exists M$.
 
 ### 2019, compito 2 domanda 3
 
@@ -232,7 +233,8 @@ Dato $A \subset \mathbb{R}$ non vuoto, la proposizione «$f : A \to \mathbb{R}$ 
 - d) $\exists x, y, z, t \in A$ tali che $x < y$, $z < t$, $f(x) < f(y)$ e $f(z) > f(t)$
 
 > [!example]- Soluzione
-> **d**. *(la chiave dà solo la risposta)*
+> **d**. *(la chiave dà solo la risposta; il ragionamento è mio)*
+> $f$ è monotona se è crescente ($\forall x < y,\ f(x) \leq f(y)$) oppure decrescente ($\forall x < y,\ f(x) \geq f(y)$). Non monotona vuol dire né crescente né decrescente. Negare «crescente» dà $\exists x < y : f(x) > f(y)$, negare «decrescente» dà $\exists z < t : f(z) < f(t)$, e le due coesistono: è la d (coppie $(x, y)$ e $(z, t)$ indipendenti). La c descrive solo un picco: una funzione con una valle e nessun picco è non monotona ma non la soddisfa. La a e la b sono universali, quindi troppo forti.
 
 ## Esercizi dei fogli e delle esercitazioni
 
@@ -435,3 +437,296 @@ La negazione logica dell'implicazione "se c'è il sole allora faccio una passegg
 
 > [!example]- Soluzione
 > **b**. *(la slide non segna la risposta, dalle note: tavola dell'implicazione, slide 16)*
+
+## Dal libro
+
+Integrazioni da Bramanti-Pagani-Salsa, cap. 1, §1 (p.1-13). Le slide del prof restano il riferimento per lessico e notazione: qui c'è solo ciò che il libro aggiunge. I numeri di pagina sono quelli stampati nel libro.
+
+### Appartenenza e inclusione non sono la stessa cosa (libro, p.4)
+
+> [!abstract] Da ricordare
+> - $x \in A$ si legge «l'elemento $x$ sta nell'insieme $A$».
+> - $B \subseteq A$ si legge «ogni elemento di $B$ sta in $A$».
+> - $B \subsetneq A$ (inclusione stretta) vuol dire $B \subseteq A$ e $B \neq A$.
+> - Due insiemi sono uguali se e solo se vale la doppia inclusione: $A = B \Leftrightarrow A \subseteq B$ e $B \subseteq A$.
+
+Un insieme può essere a sua volta elemento di un altro insieme, ed è lì che i due simboli si confondono. Il libro (p.4) prende $A = \{\{1\}, \{2\}, \{1,2\}\}$. Gli elementi di $A$ sono tre, e ciascuno è un insieme. Allora:
+
+- $\{2\} \in A$ è vero, perché $\{2\}$ compare tra i tre elementi.
+- $\{2\} \subseteq A$ è falso: l'inclusione chiede che ogni elemento di $\{2\}$, cioè il numero $2$, stia in $A$, ma $2$ non è uno dei tre elementi di $A$.
+- $\{\{2\}\} \subseteq A$ è vero: l'unico elemento di $\{\{2\}\}$ è $\{2\}$, e sta in $A$.
+
+La regola pratica: prima di scrivere $\in$ o $\subseteq$ si conta il livello di parentesi graffe. A sinistra di $\in$ ci sta un oggetto dello stesso livello degli elementi di $A$; a sinistra di $\subseteq$ ci sta un insieme di tali oggetti.
+
+> [!question]- Controllo: dato $A = \{1, \{1\}\}$, sono veri $1 \in A$, $\{1\} \in A$, $\{1\} \subseteq A$, $\{\{1\}\} \subseteq A$?
+> Sì a tutte e quattro. $1 \in A$ e $\{1\} \in A$ sono due elementi di $A$. $\{1\} \subseteq A$ perché l'unico elemento di $\{1\}$ è $1$, che sta in $A$. $\{\{1\}\} \subseteq A$ perché l'unico elemento di $\{\{1\}\}$ è $\{1\}$, che sta in $A$.
+
+### Insieme vuoto, insieme delle parti, complementare, prodotto cartesiano (libro, p.4-8)
+
+> [!abstract] Da ricordare
+> - $\emptyset$ è l'insieme senza elementi. Per ogni insieme $A$ vale $\emptyset \subseteq A$. Inoltre $\emptyset \neq \{0\}$: il secondo ha un elemento, il numero $0$.
+> - $\mathcal{P}(X)$ (insieme delle parti) è l'insieme di tutti i sottoinsiemi di $X$, vuoto e $X$ compresi. Se $X$ ha $n$ elementi, $\mathcal{P}(X)$ ne ha $2^n$.
+> - Il complementare di $A \subseteq X$ è $A^c = \{x \in X : x \notin A\}$, e dipende dall'insieme $X$ che si fissa come universo.
+> - Il prodotto cartesiano $A \times B = \{(a, b) : a \in A, b \in B\}$ è l'insieme delle coppie ordinate. In generale $A \times B \neq B \times A$.
+
+**Perché $\emptyset \subseteq A$.** $\emptyset \subseteq A$ significa «per ogni $x$, se $x \in \emptyset$ allora $x \in A$». La premessa $x \in \emptyset$ è sempre falsa, quindi l'implicazione è sempre vera (tavola dell'implicazione, slide 16 del prof): nessun elemento può violare l'inclusione. Un'inclusione si nega solo esibendo un elemento di $\emptyset$ fuori da $A$, e un tale elemento non esiste.
+
+**Perché $2^n$.** Per costruire un sottoinsieme di $X = \{x_1, \dots, x_n\}$ si decide, elemento per elemento, se metterlo dentro o lasciarlo fuori: due scelte indipendenti per ciascuno degli $n$ elementi, quindi $2 \cdot 2 \cdots 2 = 2^n$ sottoinsiemi. La dimostrazione per induzione è nella nota sui numeri reali (libro, es. 12, p.35).
+
+**Esempio.** $X = \{a, b\}$ ha $2^2 = 4$ sottoinsiemi: $\mathcal{P}(X) = \{\emptyset, \{a\}, \{b\}, \{a, b\}\}$.
+
+**Perché l'ordine nelle coppie conta.** $(a, b)$ è una coppia ordinata: $(1, 2) \neq (2, 1)$. Con $A = \{1, 2\}$ e $B = \{x, y\}$ si ha $A \times B = \{(1,x), (1,y), (2,x), (2,y)\}$, mentre $B \times A = \{(x,1), (y,1), (x,2), (y,2)\}$, e i due insiemi non hanno nemmeno un elemento in comune. Se $A$ ha $m$ elementi e $B$ ne ha $n$, $A \times B$ ne ha $m \cdot n$.
+
+> [!question]- Controllo: quanti elementi ha $\mathcal{P}(\mathcal{P}(\emptyset))$?
+> $\mathcal{P}(\emptyset) = \{\emptyset\}$ ha $1 = 2^0$ elemento. Allora $\mathcal{P}(\mathcal{P}(\emptyset))$ ne ha $2^1 = 2$, cioè $\emptyset$ e $\{\emptyset\}$.
+
+### Algebra degli insiemi (libro, p.8-9)
+
+Siano $A, B, C$ sottoinsiemi di un universo $X$. Il libro elenca queste proprietà.
+
+| Nome | Unione | Intersezione |
+| --- | --- | --- |
+| Commutativa | $A \cup B = B \cup A$ | $A \cap B = B \cap A$ |
+| Associativa | $(A \cup B) \cup C = A \cup (B \cup C)$ | $(A \cap B) \cap C = A \cap (B \cap C)$ |
+| Idempotenza | $A \cup A = A$ | $A \cap A = A$ |
+| Con $\emptyset$ | $A \cup \emptyset = A$ | $A \cap \emptyset = \emptyset$ |
+| Con $X$ | $A \cup X = X$ | $A \cap X = A$ |
+| Distributiva | $A \cup (B \cap C) = (A \cup B) \cap (A \cup C)$ | $A \cap (B \cup C) = (A \cap B) \cup (A \cap C)$ |
+| De Morgan | $(A \cup B)^c = A^c \cap B^c$ | $(A \cap B)^c = A^c \cup B^c$ |
+
+> [!warning] Refuso nel libro
+> A p.9 l'idempotenza dell'unione è stampata come $A \cap A = A$. Il contesto (la riga è quella dell'unione) e il conto mostrano che deve essere $A \cup A = A$: un elemento sta in $A \cup A$ se sta in $A$ oppure in $A$, cioè se sta in $A$.
+
+**Legame tra inclusione e operazioni.** Per ogni coppia di insiemi:
+
+$$
+A \subseteq B \;\Leftrightarrow\; A \cap B = A \;\Leftrightarrow\; A \cup B = B.
+$$
+
+> [!note]- Dimostrazione
+> Si usa solo la definizione di inclusione e la doppia inclusione per l'uguaglianza. Si prova $A \subseteq B \Rightarrow A \cap B = A$, poi $A \cap B = A \Rightarrow A \subseteq B$, poi la stessa coppia per l'unione.
+>
+> 1. Sia $A \subseteq B$. Vale sempre $A \cap B \subseteq A$ (un elemento che sta in entrambi sta in particolare in $A$). Viceversa, se $x \in A$ allora $x \in B$ per ipotesi, quindi $x \in A \cap B$: vale $A \subseteq A \cap B$. Le due inclusioni danno $A \cap B = A$.
+> 2. Sia $A \cap B = A$. Se $x \in A$, allora $x \in A \cap B$, quindi $x \in B$. Dunque $A \subseteq B$.
+> 3. Sia $A \subseteq B$. Vale sempre $B \subseteq A \cup B$. Viceversa, se $x \in A \cup B$, allora $x \in A$ (e per ipotesi $x \in B$) oppure $x \in B$: in ogni caso $x \in B$. Quindi $A \cup B \subseteq B$, e $A \cup B = B$.
+> 4. Sia $A \cup B = B$. Se $x \in A$ allora $x \in A \cup B = B$. Dunque $A \subseteq B$.
+
+**Dimostrare un'uguaglianza tra insiemi.** Per le leggi di De Morgan e la distributiva si dimostrano le due inclusioni scegliendo un elemento generico. Esempio per $(A \cup B)^c = A^c \cap B^c$:
+
+> [!note]- Dimostrazione
+> Sia $x \in X$ un elemento generico.
+>
+> 1. $x \in (A \cup B)^c$ significa $x \notin A \cup B$, cioè non vale «$x \in A$ oppure $x \in B$».
+> 2. La negazione di «$p$ oppure $q$» è «non $p$ e non $q$» (regola di De Morgan per la logica, vista nelle slide). Quindi $x \notin A$ e $x \notin B$.
+> 3. Questo è $x \in A^c$ e $x \in B^c$, cioè $x \in A^c \cap B^c$.
+>
+> Ogni passaggio è un «se e solo se», quindi vale la doppia inclusione e i due insiemi coincidono. L'altra legge si ottiene allo stesso modo, oppure applicando la prima ad $A^c$ e $B^c$ e passando al complementare.
+
+> [!question]- Controllo: se $A \cap B = \emptyset$, cosa si può dire di $A \cup B^c$?
+> $A \cap B = \emptyset$ vuol dire che nessun elemento di $A$ sta in $B$, cioè $A \subseteq B^c$. Per il legame di sopra, $A \cup B^c = B^c$.
+
+### Predicati, proposizioni, implicazione universale (libro, p.9-10)
+
+> [!abstract] Da ricordare
+> - Un **predicato** (o proprietà) è una frase la cui verità dipende dal valore di una o più variabili: «il numero naturale $n$ è dispari» è vero per $n = 3$ e falso per $n = 4$.
+> - Una **proposizione** (o enunciato) è vera o falsa «una volta per tutte»: non dipende da nessun valore libero.
+> - Un quantificatore **vincola** la variabile: in «$\forall n \in \mathbb{N}\ (n \text{ dispari} \Rightarrow n^2 \text{ dispari})$» non si può più sostituire $n$ con $3$, perché «per ogni numero naturale $3$» non ha senso.
+> - Un'**implicazione universale** ha la forma $\forall x \in A\ (p(x) \Rightarrow q(x))$, dove $A$ è un insieme e $p$, $q$ sono predicati su $A$. $p$ fa da ipotesi e $q$ da tesi. La maggior parte dei teoremi ha questa forma.
+
+**Come si dimostra e come si confuta.** Una sola verifica non basta a provare un'implicazione universale: osservare che $3$ è dispari e $3^2 = 9$ è dispari non dimostra nulla, perché i numeri dispari sono infiniti. Si prende invece un $x$ generico che soddisfa l'ipotesi e si prova che soddisfa la tesi. Per confutarla basta un solo **controesempio**, cioè un $x$ che soddisfa l'ipotesi ma non la tesi. La negazione di $\forall x \in A\ (p(x) \Rightarrow q(x))$ è infatti $\exists x \in A : p(x) \text{ e non } q(x)$ (libro, p.13, ripresa sotto).
+
+> [!note]- Dimostrazione
+> Teorema (libro, p.10): $\forall n \in \mathbb{N}\ (n \text{ dispari} \Rightarrow n^2 \text{ dispari})$.
+>
+> 1. Sia $n$ un naturale generico dispari. Un numero è dispari se si scrive $2k + 1$ con $k$ intero, quindi $n = 2k + 1$ per un opportuno $k$.
+> 2. Si elevano al quadrato i due membri: $n^2 = (2k + 1)^2 = 4k^2 + 4k + 1$.
+> 3. Si raccoglie $2$ nei primi due termini: $n^2 = 2(2k^2 + 2k) + 1$.
+> 4. $2k^2 + 2k$ è un intero, quindi $2(2k^2 + 2k)$ è pari e $n^2$ è un pari più $1$, cioè dispari. $\square$
+
+**Esempio di controesempio** (libro, Teorema 1.1, p.10). L'enunciato «per ogni $n \in \mathbb{N}$, se $n$ è primo allora $n$ è dispari» è falso: $n = 2$ è primo ma pari. Questo non vuol dire «falso solo per $n = 2$»: un'implicazione universale è falsa o vera una volta per tutte.
+
+> [!question]- Controllo: «per ogni $n \in \mathbb{N}$, se $n$ è pari allora $n^2$ è divisibile per $4$». Dimostrala o confutala.
+> È vera. Se $n$ è pari, $n = 2k$ con $k$ intero, quindi $n^2 = 4k^2$, che è divisibile per $4$.
+
+### Implicazione e inclusione, insiemi definiti da una proprietà (libro, p.11)
+
+Come $\cap, \cup$ e il complementare corrispondono a «e», «o», «non», così l'inclusione corrisponde all'implicazione. Se $p$ e $q$ sono predicati su un insieme $A$:
+
+$$
+\forall x \in A\ (p(x) \Rightarrow q(x)) \;\Longleftrightarrow\; \{x \in A : p(x)\} \subseteq \{x \in A : q(x)\}.
+$$
+
+Esempio del libro. Siano $D_4 = \{n \in \mathbb{N} : n \text{ è divisibile per } 4\}$ e $D_2 = \{n \in \mathbb{N} : n \text{ è divisibile per } 2\}$. L'implicazione «se $n$ è divisibile per $4$ allora è divisibile per $2$» equivale a $D_4 \subseteq D_2$: ogni elemento di $D_4$ sta in $D_2$. Il viceversa è falso: $6 \in D_2$ ma $6 \notin D_4$, quindi $D_2 \not\subseteq D_4$ (è il controesempio all'implicazione inversa).
+
+**Definire un insieme con una proprietà.** $E = \{x \in A : p(x) \text{ è vera}\}$ ha senso solo se $p(x)$ è vera o falsa senza ambiguità per ogni $x \in A$, e solo se l'insieme universo $A$ è dichiarato. Il libro osserva che «l'insieme dei numeri divisibili per $4$» è ambiguo (il numero $\sqrt{2}$ è divisibile per $4$?), mentre «l'insieme dei numeri naturali divisibili per $4$» no.
+
+### Contronominale e dimostrazione indiretta (libro, p.12)
+
+Il libro chiama la forma contronominale del prof (slide 19) **controinversa**, e la «legge delle controinverse» è l'equivalenza tra
+
+$$
+\forall x \in A\ (p(x) \Rightarrow q(x)) \quad\text{e}\quad \forall x \in A\ (\text{non } q(x) \Rightarrow \text{non } p(x)).
+$$
+
+Un metodo di dimostrazione indiretta consiste nel provare la seconda per concludere la prima. Esempio del libro: dal teorema «$n$ dispari $\Rightarrow n^2$ dispari» si ricava
+
+$$
+\forall n \in \mathbb{N}\ (n^2 \text{ pari} \Rightarrow n \text{ pari}). \tag{$*$}
+$$
+
+> [!note]- Dimostrazione
+> Si prova $(*)$ per contronominale.
+>
+> 1. Si prende $n \in \mathbb{N}$ con $n^2$ pari. Si vuole mostrare che $n$ è pari. Si ragiona sulla negazione della tesi: se $n$ non fosse pari, sarebbe dispari.
+> 2. Per il teorema già dimostrato, $n$ dispari implica $n^2$ dispari.
+> 3. Ma $n^2$ è pari per ipotesi: contraddizione. Dunque $n$ è pari. $\square$
+
+### Per assurdo: $\sqrt{2}$ non è razionale (libro, Teorema 1.2, p.12-13)
+
+La dimostrazione per assurdo suppone vera l'ipotesi e **falsa** la tesi, e da lì deduce una contraddizione qualsiasi. Il libro la attribuisce agli Elementi di Euclide (circa 300 a.C.).
+
+> [!abstract] Teorema 1.2
+> Non esiste nessun numero razionale $r$ tale che $r^2 = 2$.
+
+> [!note]- Dimostrazione
+> Qui $\mathbb{Q}$ è l'insieme delle frazioni $n/m$ con $n, m \in \mathbb{Z}$ e $m \neq 0$. La dimostrazione usa $(*)$ sopra.
+>
+> 1. Per assurdo si suppone che esista $r \in \mathbb{Q}$ con $r^2 = 2$. Si scrive $r = n/m$ con $n, m$ interi, $m \neq 0$, e si può supporre la frazione **ridotta ai minimi termini**: $n$ ed $m$ non hanno fattori comuni.
+> 2. Da $(n/m)^2 = 2$ si ottiene $n^2 = 2m^2$. Quindi $n^2$ è pari.
+> 3. Per $(*)$, $n$ è pari: $n = 2k$ con $k$ intero.
+> 4. Sostituendo, $(2k)^2 = 2m^2$, cioè $4k^2 = 2m^2$, cioè $m^2 = 2k^2$. Quindi $m^2$ è pari.
+> 5. Ancora per $(*)$, $m$ è pari.
+> 6. Allora $n$ ed $m$ sono entrambi pari, quindi hanno il fattore comune $2$, contro l'ipotesi che la frazione fosse ridotta. Contraddizione: non esiste $r$. $\square$
+
+Questo teorema è il motivo per cui $\mathbb{Q}$ non basta: vedi in [Ripassone 2 Numeri reali sup e inf](/uni/analisi-1/ripassone-2-numeri-reali-sup-e-inf/) l'esempio di insieme di razionali limitato senza estremo superiore in $\mathbb{Q}$.
+
+### Regole per costruire una negazione (libro, p.13)
+
+La negazione è un'operazione puramente formale, che non dipende dal fatto che la proposizione sia vera o falsa. Dati i predicati $p(x), q(x)$:
+
+| Proposizione | La sua negazione |
+| --- | --- |
+| $p(x) \text{ e } q(x)$ | $\text{non } p(x) \text{ o non } q(x)$ |
+| $p(x) \text{ o } q(x)$ | $\text{non } p(x) \text{ e non } q(x)$ |
+| $\text{non } p(x)$ | $p(x)$ |
+| $\forall x\ p(x)$ | $\exists x : \text{non } p(x)$ |
+| $\exists x : p(x)$ | $\forall x\ \text{non } p(x)$ |
+| $\forall x\ (p(x) \Rightarrow q(x))$ | $\exists x : (p(x) \text{ e non } q(x))$ |
+
+L'ultima riga è la più usata: per negare un'implicazione non si nega la freccia, si cerca un caso in cui l'ipotesi è vera e la tesi è falsa. Corrisponde alla slide 22, quiz 4, qui sopra.
+
+## Esercizi dal libro
+
+Il §1 del libro non ha una lista di esercizi a fine paragrafo: le proposte sotto vengono dagli esempi del testo e dal Complemento 1 di fine capitolo. Dove l'esercizio è costruito da me sul modello del libro lo dico.
+
+### Esercizio 1: $\in$ o $\subseteq$ (libro, p.4)
+
+Sia $A = \{\{1\}, \{2\}, \{1,2\}\}$. Per ciascuna affermazione dire se è vera o falsa: a) $\{2\} \in A$; b) $\{2\} \subseteq A$; c) $2 \in A$; d) $\{1, 2\} \subseteq A$; e) $\{1, 2\} \in A$; f) $\emptyset \in A$; g) $\emptyset \subseteq A$.
+
+> [!tip]- Indizio
+> Elenca i tre elementi di $A$ e confronta ciò che sta a sinistra del simbolo con quella lista. Per $\subseteq$ controlla uno per uno gli elementi dell'insieme a sinistra.
+
+> [!example]- Soluzione
+> Gli elementi di $A$ sono esattamente tre: $\{1\}$, $\{2\}$, $\{1,2\}$.
+>
+> - a) Vera: $\{2\}$ è uno dei tre elementi.
+> - b) Falsa: l'unico elemento di $\{2\}$ è il numero $2$, che non è uno dei tre elementi di $A$.
+> - c) Falsa, per lo stesso motivo.
+> - d) Falsa: gli elementi di $\{1,2\}$ sono i numeri $1$ e $2$, nessuno dei quali sta in $A$.
+> - e) Vera: $\{1,2\}$ è il terzo elemento.
+> - f) Falsa: $\emptyset$ non è nella lista.
+> - g) Vera: $\emptyset \subseteq B$ vale per ogni insieme $B$ (premessa sempre falsa, implicazione sempre vera).
+
+### Esercizio 2: insieme delle parti e prodotto cartesiano (costruito da me sul modello di libro, p.7-8)
+
+Sia $X = \{1, 2, 3\}$. a) Elenca $\mathcal{P}(X)$ e contane gli elementi. b) Con $A = \{1, 2\}$ e $B = \{x, y\}$ scrivi $A \times B$ e $B \times A$ e dì se coincidono. c) Calcola il complementare di $\{1, 3\}$ in $X$.
+
+> [!tip]- Indizio
+> Per a) conta i sottoinsiemi per dimensione: quanti con $0$ elementi, con $1$, con $2$, con $3$.
+
+> [!example]- Soluzione
+> a) $\mathcal{P}(X) = \{\emptyset, \{1\}, \{2\}, \{3\}, \{1,2\}, \{1,3\}, \{2,3\}, \{1,2,3\}\}$: $1 + 3 + 3 + 1 = 8 = 2^3$ elementi (verificato con un breve script).
+>
+> b) $A \times B = \{(1,x), (1,y), (2,x), (2,y)\}$ e $B \times A = \{(x,1), (y,1), (x,2), (y,2)\}$. Hanno entrambi $2 \cdot 2 = 4$ elementi ma non coincidono: una coppia ordinata $(1, x)$ è diversa da $(x, 1)$, e i due insiemi non hanno nessun elemento in comune (verificato).
+>
+> c) $\{1,3\}^c = \{x \in X : x \notin \{1,3\}\} = \{2\}$.
+
+### Esercizio 3: quantificatori per l'unione e l'intersezione infinite (libro, Complementi es. 1, p.48)
+
+Sia $A_1, A_2, A_3, \dots$ una famiglia infinita di sottoinsiemi di un insieme $X$. Definisci rigorosamente $\bigcup_{n=1}^{\infty} A_n$ e $\bigcap_{n=1}^{\infty} A_n$. Il libro suggerisce di non usare infiniti «o» e «e», ma i quantificatori. Poi calcola le due operazioni per $A_n = [0, 1/n]$ e per $A_n = (0, 1/n)$ in $X = \mathbb{R}$.
+
+> [!tip]- Indizio
+> Un elemento sta nell'unione se sta in almeno un $A_n$, nell'intersezione se sta in tutti.
+
+> [!example]- Soluzione
+> **Definizioni.**
+>
+> $$
+> \bigcup_{n=1}^{\infty} A_n = \{x \in X : \exists n \in \mathbb{N},\ n \geq 1,\ x \in A_n\}, \qquad \bigcap_{n=1}^{\infty} A_n = \{x \in X : \forall n \in \mathbb{N},\ n \geq 1,\ x \in A_n\}.
+> $$
+>
+> L'esistenziale $\exists$ prende il posto degli infiniti «o», l'universale $\forall$ prende il posto degli infiniti «e».
+>
+> **Caso $A_n = [0, 1/n]$.** Gli intervalli sono incapsulati: $A_{n+1} \subseteq A_n$.
+> - Unione: $A_1 = [0, 1]$ contiene tutti gli altri, quindi l'unione è $[0, 1]$.
+> - Intersezione: $0$ sta in ogni $A_n$. Se $x > 0$, per la proprietà di Archimede (nota sui numeri reali) esiste $n$ con $1/n < x$, quindi $x \notin A_n$. Dunque l'intersezione è $\{0\}$.
+>
+> **Caso $A_n = (0, 1/n)$.**
+> - Unione: $A_1 = (0, 1)$ contiene gli altri, quindi l'unione è $(0, 1)$.
+> - Intersezione: $0$ non sta in nessun $A_n$ (l'estremo $0$ è escluso), e un $x > 0$ viene escluso per lo stesso motivo di prima. Dunque l'intersezione è $\emptyset$.
+>
+> *(la scelta delle famiglie $A_n$ è mia: il libro dà solo il suggerimento)*
+
+### Esercizio 4: dimostrare o confutare un'implicazione universale (costruito da me sul modello di libro, p.10)
+
+Per ciascuna affermazione dì se è vera o falsa, e dimostrala o dai un controesempio. a) $\forall n \in \mathbb{N}\ (n \text{ divisibile per } 6 \Rightarrow n \text{ divisibile per } 3)$. b) $\forall n \in \mathbb{N}\ (n \text{ dispari} \Rightarrow n \text{ primo})$. c) Scrivi la negazione di a) e di b) con le regole di p.13.
+
+> [!tip]- Indizio
+> Se pensi sia vera, prendi un $n$ generico che soddisfa l'ipotesi e scrivilo con un parametro intero. Se pensi sia falsa, cerca un numero dispari non primo.
+
+> [!example]- Soluzione
+> a) **Vera.** Sia $n$ divisibile per $6$: $n = 6k$ con $k$ intero. Allora $n = 3 \cdot (2k)$, e $2k$ è intero: $n$ è divisibile per $3$. In termini di insiemi, $D_6 \subseteq D_3$.
+>
+> b) **Falsa.** Controesempio: $n = 9$ è dispari e non è primo ($9 = 3 \cdot 3$). Basta questo (verificato: i primi dispari non primi sono $9, 15, 21, \dots$).
+>
+> c) La negazione di a) è $\exists n \in \mathbb{N} : n$ divisibile per $6$ e $n$ non divisibile per $3$. È falsa, come si è visto (nessun numero tra $1$ e $39$ la soddisfa, e la dimostrazione generale la esclude). La negazione di b) è $\exists n \in \mathbb{N} : n$ dispari e non primo, ed è vera con $n = 9$.
+
+### Esercizio 5: contronominale tra insiemi (costruito da me sul modello di libro, p.11-12)
+
+Dimostra che $A \subseteq B \Leftrightarrow B^c \subseteq A^c$, per $A, B \subseteq X$.
+
+> [!tip]- Indizio
+> Scrivi $A \subseteq B$ come implicazione universale $\forall x \in X\ (x \in A \Rightarrow x \in B)$ e applica la legge delle controinverse.
+
+> [!example]- Soluzione
+> 1. $A \subseteq B$ significa $\forall x \in X\ (x \in A \Rightarrow x \in B)$.
+> 2. Per la legge delle controinverse questa è equivalente a $\forall x \in X\ (x \notin B \Rightarrow x \notin A)$.
+> 3. $x \notin B$ vuol dire $x \in B^c$, e $x \notin A$ vuol dire $x \in A^c$: la frase è $\forall x\ (x \in B^c \Rightarrow x \in A^c)$, cioè $B^c \subseteq A^c$. Ogni passaggio è una equivalenza, quindi vale il «se e solo se». $\square$
+
+## Domande
+
+- Qual è la differenza tra $x \in A$ e $B \subseteq A$? Con $A = \{\{1\}, \{2\}, \{1,2\}\}$, cosa sono $\{2\} \in A$ e $\{2\} \subseteq A$?
+
+- Perché $\emptyset \subseteq A$ vale per ogni insieme $A$? $\emptyset$ e $\{0\}$ sono lo stesso insieme?
+
+- Cos'è l'insieme delle parti $\mathcal{P}(X)$ e quanti elementi ha se $X$ ne ha $n$? Perché?
+
+- Scrivi le leggi di De Morgan per gli insiemi. Come si legge l'equivalenza $A \subseteq B \Leftrightarrow A \cap B = A \Leftrightarrow A \cup B = B$?
+
+- Cos'è il prodotto cartesiano $A \times B$? Vale $A \times B = B \times A$?
+
+- Qual è la differenza tra un predicato e una proposizione? Cosa vuol dire che un quantificatore vincola una variabile?
+
+- Cos'è un'implicazione universale? Perché per dimostrarla non basta un esempio, mentre per confutarla basta un controesempio?
+
+- Come si traduce un'implicazione universale in termini di inclusione di insiemi? Esempio con $D_4$ e $D_2$.
+
+- Perché per definire un insieme con una proprietà bisogna fissare l'insieme universo?
+
+- Enuncia la legge delle controinverse (forma contronominale). Come la si usa per dimostrare che $n^2$ pari implica $n$ pari?
+
+- Qual è la negazione di $\forall x\ (p(x) \Rightarrow q(x))$? E quella di «$p$ e $q$», di «$p$ o $q$», di $\exists x\ p(x)$?
+
+- Come si imposta una dimostrazione per assurdo? Quale ipotesi si fa all'inizio per $\sqrt{2} \notin \mathbb{Q}$ e perché si può supporre la frazione ridotta ai minimi termini?
+
+- Come si definiscono con i quantificatori l'unione e l'intersezione di una famiglia infinita $A_1, A_2, \dots$?

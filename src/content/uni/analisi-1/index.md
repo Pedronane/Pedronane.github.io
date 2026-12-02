@@ -78,8 +78,13 @@ Formato scritto sulle slide 4-5 del 14/9, con le correzioni a mano del prof (<sp
 | 28/10 | derivate 23-33 | idea della dimostrazione dell'inversa, $x^3$ (perché serve $f'(x_0) \neq 0$); quoziente, $x^\alpha$, $a^x$, $\log_a x$, tabella; esercizi $\tan x$, $x^x$, derivabilità di $x\vert x\vert$ e di $x^\alpha\sin\frac1x$; 5.3 massimi e minimi relativi, teorema di Fermat con dimostrazione | <span class="src">Lezione 2026-10-28</span> | [Regole di derivazione](/uni/analisi-1/regole-di-derivazione/), [Massimi e minimi relativi](/uni/analisi-1/massimi-e-minimi-relativi/) |
 | 3/11 | derivate 31-41 | massimi e minimi, Fermat, punti critici, Rolle, Lagrange, monotonia (nota di teoria da scrivere, per ora nel ripassone, pagina 9) | <span class="src">Lezione 2026-11-03</span> | |
 | 4/11 | derivate 42-51 | corollari ed esempi, grafico qualitativo, numero di soluzioni, Cauchy, De L'Hospital (nota di teoria da scrivere, per ora nel ripassone, pagina 9) | <span class="src">Lezione 2026-11-04</span> | |
+| 10/11 | derivate 52-65 | De L'Hospital (esempi), derivate successive, convessità e concavità: [Convessità](/uni/analisi-1/convessita/) |
+| 11/11 | derivate 66-68 | convessità: esempi e flessi ([Convessità](/uni/analisi-1/convessita/)); poi asintoti obliqui e studio di funzione (nota da scrivere) |
+| 17/11 | Taylor | o-piccolo, polinomio di Taylor ([Formula di Taylor](/uni/analisi-1/formula-di-taylor/)) |
+| 18/11 | Taylor | polinomi di MacLaurin, resto di Peano, stima dell'errore |
+| 23/11 | Taylor | calcolo dei limiti con Taylor |
 
-Prossimo: derivate dalla slide 52. L'esercitazione 6 (limiti, continuità, quiz) è svolta nel ripassone, pagine 6 e 7: <span class="src">Esercitazione 6</span>. Dal 28/10 le note nuove sono scritte come le slide. Le slide 34-54 e 56-60 dei limiti di funzioni (4.4 limiti delle funzioni elementari, polinomi e razionali, gerarchia degli infiniti per funzioni; 4.5 cambio di variabile; 4.6 dimostrazione dei limiti notevoli ed esempi), saltate dal prof il 20/10, le ha svolte il tutor nell'esercitazione 5 del 19/10: annotate in <span class="src">esercitazione 5, p. 3-29</span>, svolte in [Esercitazione 5 svolta](/uni/analisi-1/esercitazione-5-svolta/).
+Prossimo: studio di funzione (asintoti obliqui), poi integrali. L'esercitazione 6 (limiti, continuità, quiz) è svolta nel ripassone, pagine 6 e 7: <span class="src">Esercitazione 6</span>. Dal 28/10 le note nuove sono scritte come le slide. Le slide 34-54 e 56-60 dei limiti di funzioni (4.4 limiti delle funzioni elementari, polinomi e razionali, gerarchia degli infiniti per funzioni; 4.5 cambio di variabile; 4.6 dimostrazione dei limiti notevoli ed esempi), saltate dal prof il 20/10, le ha svolte il tutor nell'esercitazione 5 del 19/10: annotate in <span class="src">esercitazione 5, p. 3-29</span>, svolte in [Esercitazione 5 svolta](/uni/analisi-1/esercitazione-5-svolta/).
 
 ## Argomenti
 
@@ -107,7 +112,8 @@ Il programma dalla slide 7 del 14/9 (quello completo è nel Syllabus su Esse3/Mo
    - [Derivate](/uni/analisi-1/derivate/) (definizione, retta tangente, derivabile implica continua)
    - [Regole di derivazione](/uni/analisi-1/regole-di-derivazione/) (derivate elementari, linearità, Leibniz, catena, inversa, quoziente)
    - [Massimi e minimi relativi](/uni/analisi-1/massimi-e-minimi-relativi/) (Fermat)
-6. Formula di Taylor
+   - [Convessità](/uni/analisi-1/convessita/) (derivate successive, convessità, flessi)
+6. Formula di Taylor: [Formula di Taylor](/uni/analisi-1/formula-di-taylor/) (o-piccolo, polinomio di Taylor e MacLaurin, resto di Peano, limiti)
 7. Integrali
 8. Serie numeriche
 9. Equazioni differenziali ordinarie
@@ -144,6 +150,8 @@ Pagine di esercizi per argomento:
   - [Derivate (esercizi)](/uni/analisi-1/derivate-esercizi/)
   - [Regole di derivazione (esercizi)](/uni/analisi-1/regole-di-derivazione-esercizi/)
   - [Massimi e minimi relativi (esercizi)](/uni/analisi-1/massimi-e-minimi-relativi-esercizi/)
+  - [Convessità (esercizi)](/uni/analisi-1/convessita-esercizi/)
+  - [Formula di Taylor (esercizi)](/uni/analisi-1/formula-di-taylor-esercizi/)
 - <span class="src">Foglio 0 esercizi</span>: logica, insiemi, disequazioni ("per familiarizzare con il linguaggio").
 - <span class="src">Foglio 1 esercizi</span>: sup e inf di successioni e insiemi, grafici elementari, numeri complessi.
 - [Esercizi sup e inf](/uni/analisi-1/esercizi-sup-e-inf/): i nove insiemi della lavagna dell'esercitazione (gli stessi di <span class="src">Tutoraggio 3 complementi</span>) più l'esercizio 1 del III tutoraggio, con indizio e soluzione chiusi.

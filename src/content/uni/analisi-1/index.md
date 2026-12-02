@@ -122,6 +122,10 @@ Il programma dalla slide 7 del 14/9 (quello completo è nel Syllabus su Esse3/Mo
    - [Funzione integrale e Teorema Fondamentale](/uni/analisi-1/funzione-integrale-e-teorema-fondamentale/)
    - [Primitive e integrazione](/uni/analisi-1/primitive-e-integrazione/) (formula fondamentale, sostituzione, parti)
    - [Tutoraggio 9 svolto](/uni/analisi-1/tutoraggio-9-svolto/)
+   - [Integrazione di funzioni razionali](/uni/analisi-1/integrazione-di-funzioni-razionali/) (da libro, slide non ancora fatte)
+   - [Integrazione di funzioni trigonometriche e irrazionali](/uni/analisi-1/integrazione-di-funzioni-trigonometriche-e-irrazionali/) (da libro)
+   - [Integrali generalizzati](/uni/analisi-1/integrali-generalizzati/) (da libro)
+   - [Applicazioni degli integrali](/uni/analisi-1/applicazioni-degli-integrali/) (da libro)
 8. Serie numeriche
 9. Equazioni differenziali ordinarie
 
@@ -162,6 +166,10 @@ Pagine di esercizi per argomento:
   - [Integrale di Riemann (esercizi)](/uni/analisi-1/integrale-di-riemann-esercizi/)
   - [Funzione integrale e Teorema Fondamentale (esercizi)](/uni/analisi-1/funzione-integrale-e-teorema-fondamentale-esercizi/)
   - [Primitive e integrazione (esercizi)](/uni/analisi-1/primitive-e-integrazione-esercizi/)
+  - [Integrazione di funzioni razionali (esercizi)](/uni/analisi-1/integrazione-di-funzioni-razionali-esercizi/)
+  - [Integrazione di funzioni trigonometriche e irrazionali (esercizi)](/uni/analisi-1/integrazione-di-funzioni-trigonometriche-e-irrazionali-esercizi/)
+  - [Integrali generalizzati (esercizi)](/uni/analisi-1/integrali-generalizzati-esercizi/)
+  - [Applicazioni degli integrali (esercizi)](/uni/analisi-1/applicazioni-degli-integrali-esercizi/)
 - <span class="src">Foglio 0 esercizi</span>: logica, insiemi, disequazioni ("per familiarizzare con il linguaggio").
 - <span class="src">Foglio 1 esercizi</span>: sup e inf di successioni e insiemi, grafici elementari, numeri complessi.
 - [Esercizi sup e inf](/uni/analisi-1/esercizi-sup-e-inf/): i nove insiemi della lavagna dell'esercitazione (gli stessi di <span class="src">Tutoraggio 3 complementi</span>) più l'esercizio 1 del III tutoraggio, con indizio e soluzione chiusi.

@@ -346,12 +346,131 @@ Il prof aggiunge a mano: “$\exists \delta > 0$ tale che" davanti a entrambi gl
 **Esempio del prof.** $f(x) = x^4$: $f''(x) = 12x^2$ si annulla in $0$ ma resta $\ge 0$ ai due lati, quindi $f$ è convessa su tutto $\mathbb{R}$ e $0$ non è un flesso. Un caso che invece funziona: $f(x) = x^3$ con $f''(x) = 6x$, che si annulla in $0$ e cambia segno.
 
 > [!note]- Dimostrazione (slide 68)
-> Se $f$ è concava in $(x_0 - \delta, x_0)$, per la slide 64 $f'$ è decrescente lì. Se è convessa in $(x_0, x_0 + \delta)$, $f'$ è crescente lì. Quindi $f'$ ha in $x_0$ un punto di minimo (con i ruoli scambiati, di massimo). Per ipotesi esiste $f''(x_0)$, cioè $f'$ è derivabile in $x_0$, e il teorema di Fermat applicato a $f'$ dà $f''(x_0) = 0$.
+> Se $f$ è concava in $(x_0 - \delta, x_0)$, per la slide 64 $f'$ è decrescente lì. Se è convessa in $(x_0, x_0 + \delta)$, $f'$ è crescente lì. Poiché $f''(x_0)$ esiste, $f'$ è derivabile in $x_0$ e quindi continua in $x_0$: passando al limite nelle disuguaglianze di monotonia, $f'(x_0)$ sta sotto i valori di destra e sotto quelli di sinistra. Quindi $f'$ ha in $x_0$ un punto di minimo (con i ruoli scambiati, di massimo). Per ipotesi $f'$ è derivabile in $x_0$, e il teorema di Fermat applicato a $f'$ dà $f''(x_0) = 0$.
 >
 > La slide lascia implicito che $f'$ deve esistere in un intorno di $x_0$ (altrimenti $f''(x_0)$ non è definita).
 
 > [!question]- Prova: $f(x) = x^4$ ha $f''(0) = 0$. Perché $0$ non è un flesso?
 > Perché $f''(x) = 12x^2 \ge 0$ ai due lati di $0$: $f$ è convessa da entrambe le parti e la convessità non cambia.
+
+## Dal libro
+
+Integrazioni dal testo di Bramanti, Pagani, Salsa, *Analisi matematica 1*, cap. 4, §5 e §6. Il lessico e le dimostrazioni del prof restano quelli sopra; qui c'è ciò che le slide saltano.
+
+### Curvatura e cerchio osculatore (libro, p. 195-196)
+
+> [!abstract] Significato geometrico di $f''$
+> Se $f(0) = f'(0) = 0$ e $f''(0) > 0$, tra le semicirconferenze $y = R - \sqrt{R^2 - x^2}$ (centro sull'asse $y$, tangenti all'asse $x$ nell'origine) ce n'è una sola con la stessa derivata seconda di $f$ in $0$, cioè quella di raggio $R$ con
+> $$
+> f''(0) = \frac{1}{R}.
+> $$
+> In un punto $x$ qualunque il cerchio che meglio approssima il grafico ha raggio $R(x)$ dato da
+> $$
+> \frac{1}{R(x)} = \frac{\vert f''(x)\vert}{\left(1 + f'(x)^2\right)^{3/2}}.
+> $$
+> Il numero $1/R$ si chiama curvatura del grafico, $R$ raggio di curvatura.
+
+**Leggila così**
+- La derivata prima è la pendenza, la derivata seconda è la velocità con cui la pendenza cambia: misura quanto il grafico si allontana da una retta.
+- $y = R - \sqrt{R^2 - x^2}$ è la metà inferiore di una circonferenza di raggio $R$ e centro $(0, R)$. Ha $y(0) = 0$ e $y'(0) = 0$ per ogni $R$, quindi tutte queste circonferenze hanno la tangente di $f$ in $0$; $R$ si sceglie per far coincidere anche la derivata seconda.
+- Si ha $y'(x) = \dfrac{x}{\sqrt{R^2 - x^2}}$ e $y''(x) = \dfrac{R^2}{(R^2 - x^2)^{3/2}}$, quindi $y''(0) = \dfrac{R^2}{R^3} = \dfrac1R$.
+- Nel caso generale compare $(1 + f'^2)^{3/2}$ perché la tangente non è più orizzontale: si ruota il sistema di riferimento e la pendenza $f'$ entra nel denominatore.
+
+**Esempio (libro, p. 196).** Per la parabola $y = ax^2$ è $y' = 2ax$ e $y'' = 2a$, quindi $\dfrac1{R(x)} = \dfrac{2\vert a\vert}{(1 + 4a^2x^2)^{3/2}}$. Con $a = 1$: nel vertice $x = 0$ la curvatura è $2$ e $R = \frac12$; in $x = 1$ è $\dfrac{2}{5^{3/2}} \approx 0.179$ e $R \approx 5.59$. La curvatura è massima nel vertice e decresce allontanandosi.
+
+> [!question]- Prova: quanto vale la curvatura di $y = x^2$ nel vertice?
+> $f''(0) = 2$ con $f'(0) = 0$, quindi $1/R = 2$ e il cerchio osculatore ha raggio $\frac12$.
+
+### Convessità e continuità (libro, Teor. 4.10, p. 198)
+
+> [!abstract] Teorema (libro)
+> Una funzione convessa (o concava) su un intervallo $I$ è continua in ogni punto interno di $I$. Inoltre ha derivata destra e derivata sinistra in ogni punto interno di $I$.
+
+**Leggila così**
+- La definizione di convessità non chiede né continuità né derivabilità: è una condizione sulle corde. Il teorema dice che le corde bastano a escludere i salti all'interno.
+- I soli comportamenti irregolari permessi sono i punti angolosi all'interno (derivata destra diversa dalla sinistra, come $\vert x\vert$ in $0$) e le discontinuità agli estremi dell'intervallo, se l'intervallo è chiuso.
+- Se $I$ è aperto, una funzione convessa è sempre continua.
+
+**Esempio (libro, fig. 4.39 b).** Su $[0,1]$ sia $f(0) = 1$ e $f(x) = 0$ per $x \in (0,1]$. Il segmento che unisce $(0,1)$ a un punto $(x_2, 0)$ sta sopra il grafico, e due punti con ascisse entrambe positive danno un segmento sull'asse $x$. Quindi $f$ è convessa su $[0,1]$ ma non continua in $0$, estremo dell'intervallo.
+
+> [!question]- Prova: una funzione convessa su $\mathbb{R}$ può avere un salto?
+> No. $\mathbb{R}$ non ha estremi, quindi ogni punto è interno e per il teorema $f$ è continua ovunque.
+
+### Le potenze $x^\alpha$ (libro, p. 199)
+
+> [!abstract] Convessità delle potenze con esponente reale
+> Per $x > 0$ è $f(x) = x^\alpha$, $f'(x) = \alpha x^{\alpha-1}$, $f''(x) = \alpha(\alpha-1)x^{\alpha-2}$. Poiché $x^{\alpha-2} > 0$, il segno di $f''$ è quello di $\alpha(\alpha-1)$. Quindi $x^\alpha$ è convessa in $(0,+\infty)$ se $\alpha > 1$ oppure $\alpha < 0$, concava se $0 < \alpha < 1$, e per $\alpha = 0, 1$ è una retta.
+
+**Leggila così**
+- $\alpha(\alpha-1) > 0$ quando i due fattori hanno lo stesso segno: $\alpha > 1$ (entrambi positivi) oppure $\alpha < 0$ (entrambi negativi).
+- Il libro tratta nello stesso modo $a^x$ (convessa per ogni $a > 0$, $a \neq 1$) e $\log_a x$, già nella slide 66.
+
+**Esempio.** $\sqrt x$ ($\alpha = \frac12$) è concava: sta sotto la sua tangente in $x_0 = 1$, che è $y = 1 + \frac12(x-1)$. Si ottiene $\sqrt x \le \dfrac{1+x}{2}$ per $x > 0$. Per $\dfrac1x$ ($\alpha = -1$, $\alpha(\alpha-1) = 2 > 0$) la funzione è convessa e sta sopra la tangente in $1$: $\dfrac1x \ge 2 - x$ per $x > 0$.
+
+> [!question]- Prova: $x^{3/2}$ è convessa o concava su $(0,+\infty)$?
+> $\alpha = \frac32 > 1$, quindi convessa: $\alpha(\alpha-1) = \frac34 > 0$.
+
+### Il triangolo: corde e tangenti insieme (libro, p. 199-200)
+
+> [!abstract] Osservazione (libro)
+> Una funzione derivabile convessa sta sopra le sue tangenti e sotto le sue corde. Quindi, presi due punti $A = (x_1, f(x_1))$ e $B = (x_2, f(x_2))$ del grafico, il tratto di grafico tra $A$ e $B$ è contenuto nel triangolo che ha per lati la corda $AB$ e le due tangenti in $A$ e in $B$.
+
+**Leggila così**
+- Sopra le tangenti: teorema della slide 64. Sotto la corda: definizione della slide 63. Messe insieme danno una finestra in cui il grafico deve stare.
+- Serve a localizzare dove due curve si incontrano, o a stimare un valore, senza conoscere la funzione esattamente.
+
+**Esempio.** $f(x) = e^x$ tra $x_1 = 0$ e $x_2 = 1$. La tangente in $0$ è $y = 1 + x$, la tangente in $1$ è $y = ex$, la corda è $y = 1 + (e-1)x$. Per $x \in [0,1]$ vale
+$$
+\max\{1 + x,\ ex\} \le e^x \le 1 + (e-1)x.
+$$
+In $x = \frac12$: $1.5 \le e^{1/2} \le 1.859$, e il valore vero è $1.6487$.
+
+> [!question]- Prova: dove sta il grafico di una funzione convessa rispetto alle tangenti e alle corde?
+> Sopra ogni tangente e sotto ogni corda.
+
+### Il grafico attraversa la tangente nel flesso (libro, Teor. 4.14, p. 200-201)
+
+> [!abstract] Teorema (libro)
+> Se $f$ è derivabile in $(a,b)$ e $x_0 \in (a,b)$ è un punto di flesso, il grafico di $f$ attraversa la sua retta tangente in $(x_0, f(x_0))$: da un lato del punto sta sotto la tangente, dall'altro sta sopra.
+
+> [!note]- Dimostrazione (libro, p. 201)
+> Per definizione di flesso esiste $h > 0$ tale che $f$ è concava in $(x_0 - h, x_0)$ e convessa in $(x_0, x_0 + h)$ (oppure il contrario; trattiamo questo caso). Sia $r(x) = f(x_0) + f'(x_0)(x - x_0)$ la retta tangente in $x_0$, che esiste perché $f$ è derivabile.
+> - Su $(x_0 - h, x_0)$ la funzione è concava e derivabile, quindi per il teorema sulla convessità e le tangenti sta sotto ogni sua tangente, in particolare sotto $r$: $f(x) \le r(x)$.
+> - Su $(x_0, x_0 + h)$ la funzione è convessa e derivabile, quindi sta sopra ogni sua tangente: $f(x) \ge r(x)$.
+> La retta $r$ è la tangente nell'estremo $x_0$ dei due intervalli, non in un punto interno, e il libro la usa senza commento. Lo si giustifica così sul lato sinistro: $f$ è continua in $x_0$ perché derivabile, quindi la concavità vale su $(x_0 - h, x_0]$. Per $x < t < x_0$ le pendenze delle corde che arrivano in $x_0$ decrescono col punto di partenza, dunque $\frac{f(x_0) - f(x)}{x_0 - x} \ge \frac{f(x_0) - f(t)}{x_0 - t}$. Per $t \to x_0$ il secondo membro tende a $f'(x_0)$, quindi $f(x_0) - f(x) \ge f'(x_0)(x_0 - x)$, cioè $f(x) \le r(x)$. Il lato destro è simmetrico.
+>
+> Il grafico passa quindi da sotto a sopra la retta $r$ in $x_0$, cioè la attraversa. Nel caso opposto (convessa a sinistra, concava a destra) i due versi sono scambiati.
+
+**Leggila così**
+- La slide 67 mette l'attraversamento come osservazione senza prova. Qui si vede perché: il flesso divide due zone di convessità opposta, e in ognuna il grafico sta da un lato della tangente.
+- Nel flesso a tangente verticale, come $\sqrt[3]{x}$ in $0$, il grafico attraversa ugualmente la tangente, che è l'asse $y$; il teorema sopra assume però $f$ derivabile, quindi non lo copre e lì si verifica a mano (libro, p. 201).
+
+**Esempio (libro, p. 201).** $f(x) = x^3$: $f''(x) = 6x$ cambia segno in $0$, la tangente è $y = 0$ e il grafico sta sotto per $x < 0$ e sopra per $x > 0$.
+
+> [!question]- Prova: in un flesso il grafico sta tutto da una parte della tangente?
+> No. Per il teorema la attraversa: sta da un lato a sinistra e dall'altro a destra.
+
+### Due flessi del libro: $e^{-x^2}$ e $x\vert x\vert$ (libro, p. 201)
+
+**Esempio $e^{-x^2}$.** $f'(x) = -2xe^{-x^2}$, $f''(x) = e^{-x^2}(4x^2 - 2)$. Il fattore $e^{-x^2}$ è positivo, quindi $f'' \ge 0$ quando $4x^2 \ge 2$, cioè $x \le -\frac1{\sqrt2}$ o $x \ge \frac1{\sqrt2}$. La funzione è convessa fuori da $\left(-\frac1{\sqrt2}, \frac1{\sqrt2}\right)$ e concava dentro, quindi ha due flessi in $x = \pm\frac1{\sqrt2}$, con pendenza della tangente
+$$
+f'\!\left(\pm\tfrac1{\sqrt2}\right) = \mp\sqrt2\, e^{-1/2} = \mp\sqrt{\tfrac2e} \approx \mp 0.858.
+$$
+
+**Esempio $x\vert x\vert$.** Per $x > 0$ è $x^2$, convessa. Per $x < 0$ è $-x^2$, concava. In $0$ la derivata esiste e vale $0$ (rapporto incrementale $\frac{h\vert h\vert}{h} = \vert h\vert \to 0$), quindi $0$ è un flesso. La derivata prima è $2\vert x\vert$, che in $0$ non è derivabile: $f''(0)$ non esiste. È un secondo esempio di flesso senza derivata seconda, accanto a $x^{5/3}$ della slide 68.
+
+> [!question]- Prova: in quali punti $e^{-x^2}$ ha i flessi e quanto vale la pendenza lì?
+> $x = \pm\frac1{\sqrt2}$, con pendenza $\mp\sqrt{2/e}$.
+
+### Convessità nello studio di funzione (libro, p. 202-204)
+
+> [!abstract] Quando conviene calcolare $f''$
+> Il libro mette la derivata seconda all'ultimo posto dello schema (punto 9): serve a decidere concavità, convessità e flessi. Avverte che in molti casi $f''$ è troppo complicata per trovarne gli zeri; allora non si calcola, perché limiti, stime asintotiche e derivata prima dicono già abbastanza sull'andamento.
+
+**Esempio (libro, p. 203-204).** $f(x) = e^{-\vert x\vert}\sqrt{x^2 - 5x + 6}$, definita per $x \le 2$ o $x \ge 3$. Il libro, senza calcolare $f''$, ricava dal grafico che ci sono due flessi, uno in $(0,2)$ e uno in $(3,+\infty)$: in $(0,2)$ la pendenza $f'$ parte da un valore finito in $0^+$ e va a $-\infty$ in $2^-$ (tangente verticale), e per andare a $-\infty$ deve aver prima smesso di crescere: la concavità cambia. Un controllo numerico con sympy conferma i due cambi di segno di $f''$, uno vicino a $x \approx 1.85$ e uno vicino a $x \approx 4.64$ (verificato da me, non dal libro).
+
+> [!question]- Prova: quando si evita di calcolare $f''$ in uno studio di funzione?
+> Quando l'espressione è troppo complessa per risolvere $f'' = 0$ e il comportamento del grafico (limiti, asintoti, segno di $f'$) permette già di dedurre dove cambia la concavità.
 
 ## Esercizi tipo esame
 
@@ -393,3 +512,15 @@ In una pagina a parte, dal più facile al livello del 30: [Convessità (esercizi
 - Per quali $a$ la funzione $\log_a x$ è convessa? E $a^x$?
 
 - Come si usa la convessità di $e^x$ per ottenere $e^x \ge 1 + x$?
+
+- Come si legge la derivata seconda come curvatura? Scrivi la formula del raggio di curvatura $R(x)$ e calcolala per $y = ax^2$.
+
+- Cosa dice il teorema di continuità delle funzioni convesse? Dove può essere discontinua una funzione convessa su $[a,b]$? Cosa cambia se l'intervallo è aperto?
+
+- Per quali $\alpha$ la funzione $x^\alpha$ è convessa su $(0,+\infty)$? E concava? Perché il segno è quello di $\alpha(\alpha-1)$?
+
+- In una funzione derivabile convessa tra due punti $A$ e $B$ del grafico, quale regione contiene il grafico? Come si usa per stimare $e^{1/2}$?
+
+- Enuncia il teorema sul grafico di $f$ vicino a un flesso rispetto alla retta tangente. Che ipotesi usa?
+
+- Trova i flessi di $e^{-x^2}$ e dì quanto valgono le pendenze delle tangenti. Perché $x\vert x\vert$ ha un flesso in $0$ pur non avendo $f''(0)$?

@@ -184,6 +184,7 @@ Argomento di [Analisi Matematica 1](/uni/analisi-1/), capitolo 7 «Integrali», 
 - $\frac{1}{(\cos x)^2}$ e $1 + (\tan x)^2$ sono la stessa funzione, per questo hanno la stessa primitiva.
 - $x^\alpha$ con $\alpha = -1$ è escluso perché darebbe un denominatore nullo: quel caso è la riga di $\frac1x$.
 - $\log\vert x\vert + c$ vale su ciascun intervallo che non contiene $0$.
+- Per $\alpha$ non intero $x^\alpha$ è definita solo per $x \ge 0$ (o $x > 0$ se $\alpha < 0$): la formula $\frac{x^{\alpha+1}}{\alpha+1} + c$ vale lì. Per $\alpha = -2$, cioè $\frac{1}{x^2}$, la funzione esiste su $\mathbb{R}\setminus\{0\}$ e la formula vale su ciascuna semiretta, con una costante diversa per semiretta.
 
 **Esempi.** $\int x^5\,dx = \frac{x^6}{6} + c$ ($\alpha = 5$). $\int \frac{1}{x^2}\,dx = \int x^{-2}\,dx = \frac{x^{-1}}{-1} + c = -\frac1x + c$ ($\alpha = -2$).
 
@@ -255,6 +256,7 @@ Argomento di [Analisi Matematica 1](/uni/analisi-1/), capitolo 7 «Integrali», 
 - Il valore assoluto è $|p| = p$ dove $p \ge 0$ e $|p| = -p$ dove $p < 0$: per toglierlo bisogna sapere dove $p$ cambia segno.
 - Si cercano le radici di $p$ e si guarda il segno nell'intervallo di integrazione.
 - Si integra con il segno giusto su ciascun pezzo. Il prof nota che $f(x)$ è continua, quindi integrabile.
+- Lo stesso integrale compare nel libro (p. 272) con il polinomio scomposto, $\vert(x-1)(x+3)\vert$, perché $x^2 + 2x - 3 = (x-1)(x+3)$ e i segni si leggono subito dai due fattori.
 
 **Esempio del prof.** $\int_0^2 |x^2 + 2x - 3|\,dx$:
 - $p(x) = x^2 + 2x - 3$ ha radici $-3$ e $1$; è positiva per $x < -3$ e per $x > 1$, negativa tra $-3$ e $1$;
@@ -404,7 +406,7 @@ Argomento di [Analisi Matematica 1](/uni/analisi-1/), capitolo 7 «Integrali», 
 - $\varphi(0) = e^0 = 1$ e $\varphi(1) = e$, quindi $\int_1^e \frac{dt}{1+t^2} = \arctan e - \arctan 1$;
 - $\arctan 1 = \frac\pi4$, quindi il risultato è $\arctan e - \frac\pi4 \approx 0{,}433$.
 
-**Errore del prof.** Sulla pagina il prof chiude con $\arctan e - \frac\pi2$, che vale circa $-0{,}35$: negativo per un integrale di una funzione positiva. Il valore giusto di $\arctan 1$ è $\frac\pi4$.
+**Errore del prof.** Sulla pagina il prof chiude con $\arctan e - \frac\pi2$, che vale circa $-0{,}35$: negativo per un integrale di una funzione positiva. Il valore giusto di $\arctan 1$ è $\frac\pi4$. Lo stesso integrale è svolto nel libro (p. 271, con la sostituzione inversa $x = \log t$) e dà $\arctan e - \frac\pi4$.
 
 > [!question]- Prova: perché gli estremi diventano $1$ ed $e$?
 > Perché $t = \varphi(x) = e^x$: per $x = 0$ si ha $t = e^0 = 1$, per $x = 1$ si ha $t = e$.
@@ -428,7 +430,7 @@ Argomento di [Analisi Matematica 1](/uni/analisi-1/), capitolo 7 «Integrali», 
 **Esempio del prof.** $\int \frac{2x + \cos x}{\sin x + x^2 + 1}\,dx$, con $\varphi(x) = \sin x + x^2 + 1$, $\varphi'(x) = 2x + \cos x$, $f(y) = \frac1y$:
 - $= \int \frac{\varphi'(x)\,dx}{\varphi(x)} = \int \frac1t\,dt = \log|t| + c$, con $t = \varphi(x)$;
 - si ritorna a $x$: $\log|x^2 + \sin x + 1| + c$;
-- il modulo si toglie perché $x^2 + \sin x + 1 > 0$: $x^2 + 1 \ge 1$ e $\sin x \ge -1$, quindi la somma è $\ge x^2 \ge 0$, e in $x = 0$ vale $1$. Il prof scrive $\log(x^2 + \sin x + 1) + c$.
+- il modulo si toglie perché $x^2 + \sin x + 1 > 0$: da $\sin x \ge -1$ segue $x^2 + \sin x + 1 \ge x^2 \ge 0$, e l'uguaglianza a $0$ richiederebbe insieme $x = 0$ e $\sin x = -1$, che è impossibile (in $x = 0$ la somma vale $1$). Il prof scrive $\log(x^2 + \sin x + 1) + c$.
 
 > [!question]- Prova: $\int \frac{2x}{x^2 + 1}\,dx$?
 > Il numeratore è la derivata del denominatore: $\log(x^2 + 1) + c$ (il modulo è inutile, $x^2 + 1 > 0$).
@@ -580,6 +582,278 @@ La formula vale su ogni intervallo in cui $\cos x \neq 0$.
 > [!question]- Prova: in $\int x e^x\,dx$ che cosa si prende come $f$ e come $g'$?
 > $f = x$ (polinomio, prima nella lista, derivando scende di grado) e $g' = e^x$ (esponenziale, si integra senza fatica). Si ottiene $xe^x - e^x + c$.
 
+## Dal libro
+
+Integrazioni dal libro (Bramanti-Pagani-Salsa, capitolo 6, §5.1 e §5.3, tabella a p. 367-368), per ciò che le slide saltano o enunciano e basta. Il lessico è quello del prof; il libro lo completa. Le funzioni razionali, trigonometriche e irrazionali hanno una nota a parte.
+
+### Il simbolo $\int f$ indica anche una primitiva sola (libro, p. 269)
+
+> [!abstract] Integrale indefinito, secondo il libro
+> L'insieme di tutte le primitive di $f$ si chiama integrale indefinito e si indica con $\int f(x)\,dx$. Lo stesso simbolo si usa talvolta per indicare una particolare primitiva di $f$. L'integrale definito $\int_a^b f(x)\,dx$ è invece un numero, mentre l'indefinito è un insieme di funzioni (oppure una qualunque di esse).
+
+**Leggila così**
+- Il prof definisce $\int f$ come insieme (slide 36). Il libro accetta in più un uso abbreviato: nei conti, $\int x\,dx = \frac{x^2}{2}$ può voler dire «una primitiva è $\frac{x^2}{2}$».
+- Quando il risultato è la risposta a un esercizio sull'integrale indefinito, la costante $+c$ si scrive sempre.
+
+**Esempio (libro).** $\int x^2\,dx = \frac{x^3}{3} + c$: una primitiva è $\frac{x^3}{3}$, e tutte le altre si ottengono sommando una costante.
+
+> [!question]- Prova: in una risposta a «calcolare $\int \cos x\,dx$» basta scrivere $\sin x$?
+> No: l'integrale indefinito è l'insieme delle primitive, quindi la risposta è $\sin x + c$. Senza $c$ si sta indicando una sola primitiva.
+
+### La linearità dell'integrale indefinito (libro, p. 270)
+
+La slide 40 la usa senza enunciarla. Il libro la chiama integrazione per scomposizione.
+
+> [!abstract] Integrazione per scomposizione
+> Se $f$ e $g$ hanno primitiva in un intervallo $I$ e $\alpha, \beta \in \mathbb{R}$, allora
+> $$
+> \int \big[\alpha f(x) + \beta g(x)\big]\,dx = \alpha\int f(x)\,dx + \beta\int g(x)\,dx.
+> $$
+
+**Leggila così**
+- $\alpha, \beta$: due numeri fissi. Solo i numeri escono dall'integrale, non le funzioni di $x$.
+- L'uguaglianza è tra insiemi di primitive: le costanti arbitrarie dei due integrali a destra si raccolgono in una sola $c$.
+- La tesi: per integrare una combinazione lineare si integrano i pezzi uno alla volta. È la linearità della derivata, letta al contrario.
+
+> [!note]- Dimostrazione
+> Siano $F$ una primitiva di $f$ e $G$ una primitiva di $g$, cioè $F' = f$ e $G' = g$. Per la linearità della derivata (slide 18 della lezione sulle derivate), $(\alpha F + \beta G)' = \alpha F' + \beta G' = \alpha f + \beta g$. Quindi $\alpha F + \beta G$ è una primitiva di $\alpha f + \beta g$. Le altre primitive differiscono per una costante (slide 35), e questo è il membro di destra con le costanti raccolte.
+
+**Esempio (libro, p. 270).** $\int (4x^2 + 5x + 1)\,dx = 4\int x^2\,dx + 5\int x\,dx + \int 1\,dx = \frac43 x^3 + \frac52 x^2 + x + c$.
+
+> [!question]- Prova: $\int (6x^2 - 4x + 3)\,dx$?
+> $6\cdot\frac{x^3}{3} - 4\cdot\frac{x^2}{2} + 3x + c = 2x^3 - 2x^2 + 3x + c$.
+
+### Le altre righe della tabella delle primitive (libro, p. 269 e 367)
+
+Il libro dà una tabella più lunga di quella della slide 39. Le righe in più si verificano tutte derivando. Si ricorda che $\tanh x = \frac{\sinh x}{\cosh x}$ e $\coth x = \frac{\cosh x}{\sinh x}$ (il libro scrive $\mathrm{Sh}$, $\mathrm{Ch}$, $\mathrm{Th}$, $\mathrm{Cth}$ e $\mathrm{tg}$, $\mathrm{cotg}$).
+
+| $f(x)$ | $\int f(x)\,dx$ | dove vale |
+| --- | --- | --- |
+| $\tan x$ | $-\log\vert\cos x\vert + c$ | ogni intervallo con $\cos x \neq 0$ (slide 51) |
+| $\cot x$ | $\log\vert\sin x\vert + c$ | ogni intervallo con $\sin x \neq 0$ |
+| $\frac{1}{(\sin x)^2}$ | $-\cot x + c$ | ogni intervallo con $\sin x \neq 0$ |
+| $\sinh x$ | $\cosh x + c$ | $\mathbb{R}$ |
+| $\cosh x$ | $\sinh x + c$ | $\mathbb{R}$ |
+| $\tanh x$ | $\log(\cosh x) + c$ | $\mathbb{R}$ |
+| $\coth x$ | $\log\vert\sinh x\vert + c$ | ogni semiretta, $x \neq 0$ |
+| $\frac{1}{(\cosh x)^2}$ | $\tanh x + c$ | $\mathbb{R}$ |
+| $\frac{1}{(\sinh x)^2}$ | $-\coth x + c$ | ogni semiretta, $x \neq 0$ |
+| $\frac{1}{1-x^2}$ | $\frac12\log\left\vert\frac{1+x}{1-x}\right\vert + c$ | ogni intervallo che non contiene $\pm 1$ |
+| $\frac{1}{\sqrt{1+x^2}}$ | $\log\big(x + \sqrt{1+x^2}\big) + c$ | $\mathbb{R}$ |
+| $\frac{1}{\sqrt{x^2-1}}$ | $\log\left\vert x + \sqrt{x^2-1}\right\vert + c$ | $\vert x\vert > 1$ |
+
+**Leggila così**
+- $\cosh x > 0$ sempre, quindi in $\log(\cosh x)$ il modulo non serve. Nelle righe con $\sin x$ o $\sinh x$ il modulo serve, perché il segno cambia.
+- Il libro scrive $1/(1-x^2)$ con due formule, $\frac12\log\frac{1+x}{1-x}$ per $\vert x\vert < 1$ e $\frac12\log\frac{x+1}{x-1}$ per $\vert x\vert > 1$. Con il modulo si scrive una formula sola, perché $\frac{x+1}{x-1} = -\frac{1+x}{1-x}$ ha lo stesso valore assoluto.
+- $\log\big(x + \sqrt{1+x^2}\big)$ è la funzione inversa di $\sinh$ (nota [Funzioni elementari](/uni/analisi-1/funzioni-elementari/)): la sua derivata è $\frac{1}{\sqrt{1+x^2}}$.
+- Come si arriva alle righe con $\frac{1}{1-x^2}$ e con le radici (fratti semplici, sostituzioni) non è in questa nota.
+
+**Errore del libro.** La tabella di p. 367 stampa $-\log\vert\sin x\vert$ per $\cot x$. Il segno è sbagliato: $\int \cot x\,dx = \int \frac{\cos x}{\sin x}\,dx = \log\vert\sin x\vert + c$, perché il numeratore è la derivata del denominatore, senza segno meno (la tabella della slide 51 ha il meno per $\tan x$, dove $(\cos x)' = -\sin x$). Verificato derivando: $(\log\vert\sin x\vert)' = \cot x$.
+
+> [!question]- Prova: $\int \frac{1}{(\cosh x)^2}\,dx$ e $\int \tanh x\,dx$?
+> $\tanh x + c$ (tabella). $\tanh x = \frac{\sinh x}{\cosh x}$ e $(\cosh x)' = \sinh x$, quindi $\log(\cosh x) + c$.
+
+### Le due forme composte con $\arctan$ e $\arcsin$ (libro, p. 368)
+
+Il libro riassume in una tabella le forme composte. Le prime due sono le slide 49 e 50. Le altre due seguono dalla stessa sostituzione $t = f(x)$.
+
+> [!abstract] Forme composte
+> Con $f$ derivabile (e $f'$ presente come fattore):
+> - $\int f^\alpha f'\,dx = \frac{f^{\alpha+1}}{\alpha+1} + c$ per $\alpha \neq -1$; $\int \frac{f'}{f}\,dx = \log\vert f\vert + c$;
+> - $\int \frac{f'}{1+f^2}\,dx = \arctan f + c$; $\int \frac{f'}{\sqrt{1-f^2}}\,dx = \arcsin f + c$.
+
+**Leggila così**
+- Le ultime due sono le righe $\frac{1}{1+t^2}$ e $\frac{1}{\sqrt{1-t^2}}$ della tabella con $t = f(x)$ e $dt = f'(x)\,dx$.
+- Il fattore $f'$ deve esserci, al più a meno di una costante (che si aggiusta moltiplicando e dividendo).
+
+**Esempio.** $\int \frac{e^x}{1 + e^{2x}}\,dx$: con $f = e^x$ e $f' = e^x$ si ha $1 + e^{2x} = 1 + f^2$, quindi la primitiva è $\arctan(e^x) + c$. È la stessa funzione di $\frac{1}{e^x + e^{-x}}$ della slide 48, che infatti vale $\frac{e^x}{e^{2x} + 1}$. Un altro: $\int \frac{2}{\sqrt{1 - 4x^2}}\,dx$ con $f = 2x$, $f' = 2$, $f^2 = 4x^2$ dà $\arcsin(2x) + c$.
+
+> [!question]- Prova: $\int \frac{\cos x}{1 + \sin^2 x}\,dx$?
+> $f = \sin x$, $f' = \cos x$: $\arctan(\sin x) + c$.
+
+### Sostituzione negli integrali definiti: ipotesi e ordine degli estremi (libro, p. 270)
+
+La slide 48 enuncia la formula senza ipotesi. Il libro le dà e precisa come si leggono gli estremi.
+
+> [!abstract] Sostituzione nell'integrale definito, con le ipotesi
+> Sia $G$ una primitiva di $f$ in un intervallo $I$ (si suppone $f$ continua). Sia $\varphi : [a, b] \to \mathbb{R}$ derivabile con continuità, cioè di classe $C^1$, con $\varphi([a, b]) \subset I$. Allora
+> $$
+> \int_a^b f(\varphi(x))\,\varphi'(x)\,dx = \int_{\varphi(a)}^{\varphi(b)} f(t)\,dt.
+> $$
+> Le scritture $\varphi(a)$ e $\varphi(b)$ sono, in quest'ordine, gli estremi del nuovo integrale, anche se $\varphi(a) > \varphi(b)$.
+
+**Leggila così**
+- $\varphi([a, b]) \subset I$: quando $x$ percorre $[a, b]$, la variabile $t = \varphi(x)$ resta dentro $I$, dove $f$ è definita. Senza questa condizione $f(\varphi(x))$ non ha senso.
+- $\varphi \in C^1$: la derivata $\varphi'$ è continua, quindi l'integranda $f(\varphi)\varphi'$ è continua e integrabile.
+- Se $\varphi$ è decrescente, il primo estremo nuovo è più grande del secondo: l'integrale si calcola lo stesso, come $G(\varphi(b)) - G(\varphi(a))$, e vale il segno che porta con sé l'ordine.
+
+> [!note]- Dimostrazione
+> Per la slide 44, $G \circ \varphi$ è una primitiva di $f(\varphi(x))\,\varphi'(x)$ in $[a, b]$. Questa funzione è continua, quindi per la formula fondamentale (slide 37) $\int_a^b f(\varphi(x))\varphi'(x)\,dx = G(\varphi(b)) - G(\varphi(a))$. Ma $G$ è anche primitiva di $f$ in $I$ e $\varphi(a), \varphi(b) \in I$, quindi sempre per la formula fondamentale $\int_{\varphi(a)}^{\varphi(b)} f(t)\,dt = G(\varphi(b)) - G(\varphi(a))$. I due numeri coincidono.
+
+**Esempio con $\varphi$ decrescente.** $\int_0^{\pi/2} \cos^2 x\,\sin x\,dx$ con $\varphi(x) = \cos x$, $\varphi'(x) = -\sin x$:
+- $\varphi(0) = 1$ e $\varphi\left(\frac\pi2\right) = 0$, quindi gli estremi in $t$ sono $1$ e $0$, in quest'ordine;
+- $\sin x\,dx = -dt$, quindi l'integrale è $\int_1^0 t^2\cdot(-dt) = -\left[\frac{t^3}{3}\right]_1^0 = -\left(0 - \frac13\right) = \frac13$.
+
+> [!question]- Prova: $\int_0^\pi \sin x\cos x\,dx$, quali sono gli estremi in $t = \sin x$ e quanto vale?
+> $\varphi(0) = \sin 0 = 0$ e $\varphi(\pi) = \sin\pi = 0$: gli estremi coincidono, quindi $\int_0^0 t\,dt = 0$. Si ritrova derivando: $\frac{\sin 2x}{2}$ è una primitiva e vale $0$ in $0$ e in $\pi$.
+
+### Sostituzione inversa $x = g(t)$: quando si può tornare a $x$ (precisazione, non dal libro)
+
+Negli esercizi si usa spesso la sostituzione nell'altro verso, $x = g(t)$ (per esempio $x = t^2$, $x = t^6$, $x = \log t$). La formula della slide 44 non la copre direttamente, perché poi bisogna tornare dalla $t$ alla $x$.
+
+> [!abstract] Sostituzione $x = g(t)$ nell'integrale indefinito
+> Siano $J$ e $I$ intervalli e $g : J \to I$ di classe $C^1$, biiettiva, con $g'(t) \neq 0$ per ogni $t \in J$. Se $H$ è una primitiva di $f(g(t))\,g'(t)$ in $J$, allora $H \circ g^{-1}$ è una primitiva di $f$ in $I$.
+
+**Leggila così**
+- $g$ biiettiva: a ogni $x \in I$ corrisponde una sola $t \in J$, quindi si può tornare indietro con $g^{-1}$.
+- $g' \neq 0$: serve perché l'inversa sia derivabile (slide sulla derivata della funzione inversa).
+- La tesi: si integra in $t$ e nel risultato si sostituisce $t = g^{-1}(x)$.
+
+> [!note]- Dimostrazione
+> Per la derivata dell'inversa, $g^{-1}$ è derivabile e $(g^{-1})'(x) = \frac{1}{g'(g^{-1}(x))}$. Per la regola della catena $(H \circ g^{-1})'(x) = H'(g^{-1}(x))\cdot (g^{-1})'(x)$. Poiché $H' = f(g(t))\,g'(t)$, in $t = g^{-1}(x)$ vale $H'(g^{-1}(x)) = f(x)\,g'(g^{-1}(x))$. Quindi $(H \circ g^{-1})'(x) = f(x)\,g'(g^{-1}(x))\cdot\frac{1}{g'(g^{-1}(x))} = f(x)$.
+
+**Esempio.** $\int \frac{1}{1 + \sqrt{x}}\,dx$ con $x = t^2$, $t > 0$: $g(t) = t^2$ è biiettiva da $(0, +\infty)$ in sé e $g'(t) = 2t \neq 0$. Allora $dx = 2t\,dt$ e $\int \frac{2t}{1+t}\,dt = 2t - 2\log(1+t)$; con $t = g^{-1}(x) = \sqrt{x}$ si ritrova $2\sqrt{x} - 2\log(1 + \sqrt{x}) + c$, il risultato della slide 47. Per gli integrali definiti non serve tornare a $x$: si cambiano gli estremi.
+
+> [!question]- Prova: $x = t^2$ con $t \in \mathbb{R}$ va bene per tornare a $t$?
+> No: $t^2$ non è iniettiva su $\mathbb{R}$ ($t$ e $-t$ danno lo stesso $x$). Si restringe a $t > 0$ (inversa $\sqrt{x}$) oppure a $t < 0$ (inversa $-\sqrt{x}$).
+
+### Un esempio del libro per $\int f^\alpha f'\,dx$ (libro, p. 271)
+
+**Esempio (libro).** $\int x^2\sqrt[3]{2 + x^3}\,dx$:
+- $f(x) = 2 + x^3$ e $f'(x) = 3x^2$, $\alpha = \frac13$;
+- manca il fattore $3$: $\int x^2(2 + x^3)^{1/3}\,dx = \frac13\int (2 + x^3)^{1/3}\cdot 3x^2\,dx$;
+- la formula dà $\frac13\cdot\frac{(2+x^3)^{4/3}}{4/3} + c = \frac14(2 + x^3)^{4/3} + c$.
+
+> [!question]- Prova: $\int x(1 + x^2)^5\,dx$?
+> $f = 1 + x^2$, $f' = 2x$: $\frac12\cdot\frac{(1+x^2)^6}{6} + c = \frac{(1+x^2)^6}{12} + c$.
+
+### Simmetrie: parità dei prodotti e un esempio con il modulo (libro, p. 271-272)
+
+Il libro enuncia le simmetrie per $f$ **continua** su $[-k, k]$, con la stessa figura delle aree: a sinistra e a destra dell'origine, uguali per $f$ pari, opposte per $f$ dispari (slide 52 usa «definita» e basta; continua è una condizione sufficiente per essere integrabile).
+
+**Leggila così**
+- Per riconoscere la parità di un prodotto non serve riscriverlo: pari per pari è pari, dispari per dispari è pari, pari per dispari è dispari. Perché $(fg)(-x) = f(-x)g(-x)$ e i segni si moltiplicano: $(+)(+)$ e $(-)(-)$ danno $+$, $(+)(-)$ dà $-$.
+- Una somma di una pari e una dispari si tratta pezzo per pezzo (slide 52 applicata ai due addendi).
+
+**Esempio (libro).** $\int_{-1}^1 e^{-\vert x\vert}\,dx$: $e^{-\vert x\vert}$ è pari, quindi $= 2\int_0^1 e^{-\vert x\vert}\,dx$. Su $[0, 1]$ si ha $\vert x\vert = x$, quindi $2\int_0^1 e^{-x}\,dx = 2\left[-e^{-x}\right]_0^1 = 2 - \frac2e$. La simmetria ha ridotto l'integrale a $[0, 1]$ e questo ha tolto il valore assoluto, rendendo possibile la primitiva.
+
+> [!question]- Prova: $\int_{-1}^1 (x^3 + \vert x\vert)\,dx$?
+> $x^3$ è dispari e dà $0$. $\vert x\vert$ è pari e dà $2\int_0^1 x\,dx = 1$. Totale $1$.
+
+### Più valori assoluti nello stesso integrale (libro, p. 272-273)
+
+**Leggila così**
+- Regola generale del libro: per integrare una funzione con uno o più valori assoluti si spezza l'intervallo in sottointervalli, in modo che su ciascuno l'argomento di ogni valore assoluto abbia segno costante, e quindi si possa scrivere l'integranda senza moduli.
+- I punti di rottura sono le radici di tutti gli argomenti dei moduli che cadono dentro l'intervallo di integrazione.
+- Il libro svolge lo stesso integrale della slide 42, $\int_0^2 \vert x^2 + 2x - 3\vert\,dx = \int_0^2\vert(x-1)(x+3)\vert\,dx$, e lo spezza in $[0, 1]$ e $[1, 2]$.
+
+**Conflitto libro/prof.** Il libro chiude con $\frac53 + \left(\frac23 + \frac53\right) = \frac{10}{3}$. Il conto del primo pezzo, $\frac53$, è giusto; nel secondo pezzo $\frac23 + \frac53$ fa $\frac73$ e non $\frac53$, e il totale è $\frac53 + \frac73 = 4$, come nella slide 42. Il libro sbaglia l'addizione finale (verificato con sympy: $\int_0^2\vert x^2 + 2x - 3\vert\,dx = 4$).
+
+**Esempio con due moduli.** $\int_0^3 (\vert x - 1\vert + \vert x - 2\vert)\,dx$. I punti di rottura sono $1$ e $2$:
+- su $[0, 1]$: $(1 - x) + (2 - x) = 3 - 2x$, integrale $\left[3x - x^2\right]_0^1 = 2$;
+- su $[1, 2]$: $(x - 1) + (2 - x) = 1$, integrale $1$;
+- su $[2, 3]$: $(x - 1) + (x - 2) = 2x - 3$, integrale $\left[x^2 - 3x\right]_2^3 = 0 - (4 - 6) = 2$;
+- somma: $2 + 1 + 2 = 5$.
+
+> [!question]- Prova: $\int_0^2 (\vert x\vert + \vert x - 1\vert)\,dx$?
+> Rottura in $1$ ($\vert x\vert = x$ su $[0, 2]$). Su $[0, 1]$: $x + (1 - x) = 1$, integrale $1$. Su $[1, 2]$: $x + (x - 1) = 2x - 1$, integrale $\left[x^2 - x\right]_1^2 = 2$. Totale $3$.
+
+### Per parti: forma differenziale e ipotesi (libro, p. 277-278)
+
+> [!abstract] Integrazione per parti (libro)
+> Se $f$ e $g$ sono derivabili, vale la formula (5.5)
+> $$
+> \int f(x)g'(x)\,dx = f(x)g(x) - \int f'(x)g(x)\,dx.
+> $$
+> Con il differenziale, $dg = g'(x)\,dx$ e $df = f'(x)\,dx$, si scrive in forma più sintetica (5.6)
+> $$
+> \int f\,dg = fg - \int g\,df.
+> $$
+> In $\int f\,dg$ il libro chiama $f$ il **fattore finito** e $dg$ il **fattore differenziale**.
+
+**Leggila così**
+- Fattore finito: quello che si deriva e che esce «fuori dall'integrale» moltiplicato per $g$. Fattore differenziale: quello di cui si cerca una primitiva $g$.
+- Il libro chiede solo che $f$ e $g$ siano derivabili; il prof, per essere sicuro che $f'g$ e $fg'$ siano continue e quindi integrabili, chiede $C^1$ (slide 54). Si resta con $C^1$.
+- La (5.6) è la stessa (5.5): $g'(x)\,dx$ e $f'(x)\,dx$ sono solo un modo di ricordare chi si deriva e chi si integra.
+
+> [!note]- Dimostrazione
+> Per la regola di Leibniz $(fg)' = f'g + fg'$, quindi $fg' = (fg)' - f'g$. Si integra entrambi i membri. $fg$ è una primitiva di $(fg)'$, quindi $\int (fg)'\,dx = fg$. Per la linearità (sopra) si ottiene $\int fg'\,dx = fg - \int f'g\,dx$.
+
+**Esempio.** $\int x e^x\,dx = \int x\,d(e^x) = xe^x - \int e^x\,dx = (x - 1)e^x + c$. Qui $f = x$ (finito) e $dg = e^x\,dx$ (differenziale), con $g = e^x$.
+
+> [!question]- Prova: in $\int f\,dg = fg - \int g\,df$, quale tra $f$ e $g$ si deriva?
+> $f$ (il fattore finito) passa a $df = f'\,dx$; $g'$ si integra e dà $g$.
+
+### Per parti: un polinomio per seno, coseno, esponenziale (libro, p. 278)
+
+> [!abstract] Regola per $\int x^n f(x)\,dx$
+> Per $f(x) = \cos x$, $\sin x$, $e^x$, $\sinh x$, $\cosh x$, si integra per parti **derivando** $x^n$ (che scende di grado) e **integrando** $f$ (che dà una funzione dello stesso tipo: $\sin x$, $-\cos x$, $e^x$, $\cosh x$, $\sinh x$). Per $n = 1$ resta un integrale immediato. Per $n > 1$ si ripete il procedimento finché la derivata della potenza scompare. Per linearità vale per $\int P_n(x)f(x)\,dx$, con $P_n$ polinomio di grado $n$.
+
+**Leggila così**
+- La derivata abbassa il grado del polinomio di $1$ a ogni passo, quindi dopo $n$ passi il polinomio è una costante.
+- Integrare $f$ non la complica: si resta nella stessa famiglia. È il motivo per cui P va prima di E e T in LPET (slide 56).
+
+**Esempio.** $\int x^2\cos x\,dx$, con $f = x^2$ e $g' = \cos x$, quindi $f' = 2x$ e $g = \sin x$:
+- $\int x^2\cos x\,dx = x^2\sin x - 2\int x\sin x\,dx$;
+- $\int x\sin x\,dx = -x\cos x + \sin x$ (slide 55);
+- quindi $\int x^2\cos x\,dx = x^2\sin x + 2x\cos x - 2\sin x + c$.
+
+È l'integrale in cui finiva la scelta opposta della slide 56: con $f = x^2$ scende di grado, non sale.
+
+> [!question]- Prova: $\int x\cosh x\,dx$?
+> $f = x$, $g' = \cosh x$, $g = \sinh x$: $x\sinh x - \int\sinh x\,dx = x\sinh x - \cosh x + c$.
+
+### Per parti ciclica: $e^x\sin x$ (libro, p. 278-279)
+
+Quando il prodotto è fra funzioni che hanno derivata e primitiva ugualmente semplici ($e^x$ e $\sin x$), la scelta di chi derivare sembra indifferente, e lo è, ma dopo due passi si torna all'integrale di partenza. Si chiama $I$ l'integrale e si risolve un'equazione in $I$.
+
+**Leggila così**
+- Prima parte: $f = \sin x$ (si deriva) e $g' = e^x$ (si integra).
+- Seconda parte: **scelta coerente con la prima**, cioè si deriva ancora la funzione trigonometrica e si integra ancora l'esponenziale.
+- Dopo due parti compare $I$ a secondo membro con segno opposto. Si porta a sinistra e si divide per $2$. La costante $+c$ si scrive solo alla fine.
+
+**Esempio (libro).** $I = \int e^x\sin x\,dx$:
+- prima parte, $f = \sin x$, $g' = e^x$, $g = e^x$: $I = e^x\sin x - \int e^x\cos x\,dx$;
+- seconda parte, $f = \cos x$, $g' = e^x$, $f' = -\sin x$: $\int e^x\cos x\,dx = e^x\cos x - \int e^x(-\sin x)\,dx = e^x\cos x + I$;
+- si sostituisce: $I = e^x\sin x - e^x\cos x - I$, cioè $2I = e^x(\sin x - \cos x)$;
+- $I = \frac12\,e^x(\sin x - \cos x) + c$.
+
+Se nella seconda parte si scambiasse la scelta ($f = e^x$, $g' = \cos x$) si troverebbe $\int e^x\cos x\,dx = e^x\sin x - I$, e allora $I = e^x\sin x - (e^x\sin x - I) = I$: un'identità, che non dice niente su $I$.
+
+> [!note]- Dimostrazione (caso generale $e^{ax}\sin(bx)$, $a \neq 0$)
+> Sia $I = \int e^{ax}\sin(bx)\,dx$ e $J = \int e^{ax}\cos(bx)\,dx$. Con $f = \sin(bx)$, $g' = e^{ax}$: $I = \frac1a e^{ax}\sin(bx) - \frac ba J$. Con $f = \cos(bx)$, $g' = e^{ax}$: $J = \frac1a e^{ax}\cos(bx) + \frac ba I$. Si sostituisce $J$ nella prima: $I = \frac1a e^{ax}\sin(bx) - \frac{b}{a^2}e^{ax}\cos(bx) - \frac{b^2}{a^2}I$, quindi $\left(1 + \frac{b^2}{a^2}\right)I = \frac{e^{ax}}{a^2}\big(a\sin(bx) - b\cos(bx)\big)$. Si moltiplica per $a^2$ e si divide per $a^2 + b^2$.
+
+Dalla dimostrazione, e verificate derivando, le due formule: $\int e^{ax}\sin(bx)\,dx = \frac{e^{ax}\big(a\sin(bx) - b\cos(bx)\big)}{a^2 + b^2} + c$ e $\int e^{ax}\cos(bx)\,dx = \frac{e^{ax}\big(a\cos(bx) + b\sin(bx)\big)}{a^2 + b^2} + c$. Il libro dice che lo stesso metodo vale per $e^{ax}$ per $\sinh(bx)$ e $\cosh(bx)$, e dà $\int\cosh^2 x\,dx = \frac12(\sinh x\cosh x + x) + c$ e $\int\sinh^2 x\,dx = \frac12(\sinh x\cosh x - x) + c$.
+
+> [!question]- Prova: $\int e^x\cos x\,dx$?
+> Dalla seconda parte dell'esempio: $\int e^x\cos x\,dx = e^x\cos x + I = e^x\cos x + \frac12 e^x(\sin x - \cos x) = \frac12\,e^x(\sin x + \cos x) + c$.
+
+### Per parti con $g' = 1$: $\log x$ e $\arctan x$ (libro, p. 279-280)
+
+Il logaritmo e l'arcotangente non hanno una riga nella tabella di primitive, ma hanno una derivata semplice: si prendono come fattore finito $f$ e si pone $g' = 1$, quindi $g = x$.
+
+> [!abstract] Primitive di $\log x$ e di $\arctan x$
+> $\int \log x\,dx = x\log x - x + c$ per $x > 0$. $\int \arctan x\,dx = x\arctan x - \frac12\log(1 + x^2) + c$.
+> Più in generale, per $m \neq -1$ e $n \geq 1$:
+> $$
+> \int x^m(\log x)^n\,dx = \frac{x^{m+1}}{m+1}(\log x)^n - \frac{n}{m+1}\int x^m(\log x)^{n-1}\,dx,
+> $$
+> $$
+> \int x^n\arctan x\,dx = \frac{x^{n+1}}{n+1}\arctan x - \frac{1}{n+1}\int\frac{x^{n+1}}{1+x^2}\,dx.
+> $$
+
+**Leggila così**
+- $\log x$: $f = \log x$ e $g' = 1$. Allora $f' = \frac1x$ e $g = x$, quindi $\int\log x\,dx = x\log x - \int x\cdot\frac1x\,dx = x\log x - x$.
+- Nella formula generale $f = (\log x)^n$ e $g' = x^m$: $f' = \frac{n(\log x)^{n-1}}{x}$ e $g = \frac{x^{m+1}}{m+1}$. Il prodotto $g\,f'$ è $\frac{n}{m+1}x^m(\log x)^{n-1}$: l'esponente del logaritmo è sceso di $1$. Dopo $n$ passi il logaritmo non c'è più. Per linearità si trattano anche $P_m(x)\,Q_n(\log x)$, con $P_m$ e $Q_n$ polinomi.
+- $\arctan x$: $f = \arctan x$ e $g' = 1$, quindi $f' = \frac{1}{1+x^2}$ e $\int\arctan x\,dx = x\arctan x - \int\frac{x}{1+x^2}\,dx$. L'ultimo integrale ha la forma $\frac{f'}{f}$ (slide 49) con $f = 1 + x^2$, che dà $\frac12\log(1+x^2)$.
+- Per $x^n\arctan x$ con $n \geq 1$ resta una funzione razionale: si divide prima $x^{n+1}$ per $1 + x^2$ e si integra il quoziente.
+- Il LPET del prof non nomina le funzioni inverse: il libro le tratta come il logaritmo, cioè le deriva (così fa anche il tutoraggio 9, esercizi 1.10 e 1.14).
+
+**Esempio.** $\int x\log x\,dx$, con $m = 1$ e $n = 1$: $\frac{x^2}{2}\log x - \frac12\int x\,dx = \frac{x^2}{2}\log x - \frac{x^2}{4} + c$.
+
+> [!question]- Prova: in $\int x\arctan x\,dx$ che cosa si prende come $f$ e che cosa come $g'$?
+> $f = \arctan x$ (si deriva e dà $\frac{1}{1+x^2}$, razionale) e $g' = x$ (si integra). Se si prendesse $f = x$ servirebbe una primitiva di $\arctan x$, che non è un integrale immediato.
+
 ## Esercizi tipo esame
 
 In una pagina a parte, dal più facile al livello del 30: [Primitive e integrazione (esercizi)](/uni/analisi-1/primitive-e-integrazione-esercizi/).
@@ -597,6 +871,11 @@ In una pagina a parte, dal più facile al livello del 30: [Primitive e integrazi
 - Scambiare le parti di $f$ e $g'$ per parti: la scelta sbagliata (slide 56) fa salire il grado del polinomio invece di abbassarlo.
 - Dimenticare il segno meno quando si integra $\sin x$ ($-\cos x$) o quando si cambia $\varphi' = -\sin x$ come in $\tan x$.
 - Usare $\log|x| + c$ con una sola $c$ su un dominio con un buco, come $\mathbb{R}\setminus\{0\}$: le costanti possono essere diverse sui due intervalli.
+- Copiare dalla tabella del libro (p. 367) $\int\cot x\,dx = -\log\vert\sin x\vert + c$: il segno meno è un errore di stampa, la primitiva è $\log\vert\sin x\vert$. Il meno compare in $\tan x$, non in $\cot x$.
+- Negli integrali definiti per sostituzione con $\varphi$ decrescente, riordinare gli estremi: restano $\varphi(a)$ e $\varphi(b)$ in quest'ordine, anche se il primo è maggiore del secondo.
+- Nell'integrazione per parti ciclica ($e^x\sin x$), cambiare la scelta tra fattore finito e differenziale al secondo passo: si torna all'identità $I = I$ e non si ricava niente.
+- Nell'integrale definito per parti, dimenticare il termine $[fg]_a^b$ e calcolare solo l'integrale residuo.
+- Per $\int\log x\,dx$ o $\int\arctan x\,dx$, non vedere il fattore $1$: si scrive $\log x\cdot 1$ e si pone $g' = 1$.
 
 ## Domande
 
@@ -627,3 +906,27 @@ In una pagina a parte, dal più facile al livello del 30: [Primitive e integrazi
 - Come si sceglie $f$ e $g'$ in un integrale per parti? Che cosa vuol dire LPET e cosa succede con la scelta opposta in $x\sin x$?
 
 - Come si riconosce che una sostituzione non porta da nessuna parte? Che si fa allora?
+
+- Enuncia l'integrazione per scomposizione (linearità dell'integrale indefinito). Che cosa può uscire dall'integrale?
+
+- Scrivi le primitive di $\tan x$, $\cot x$, $\tanh x$, $\coth x$ e di $\frac{1}{(\cosh x)^2}$. In quali di queste serve il valore assoluto, e perché?
+
+- Che forma deve avere l'integranda per applicare $\int\frac{f'}{1+f^2}\,dx$ e $\int\frac{f'}{\sqrt{1-f^2}}\,dx$? Quali sono le primitive?
+
+- Nella sostituzione negli integrali definiti, quali ipotesi si danno su $f$, $\varphi$ e $\varphi([a,b])$? Che ordine hanno i nuovi estremi se $\varphi(a) > \varphi(b)$?
+
+- Quando la sostituzione $x = g(t)$ permette di tornare alla variabile $x$? Quali condizioni su $g$?
+
+- Come si riconosce la parità di un prodotto di funzioni pari o dispari? Che cosa si ricava per l'integrale su $[-k, k]$?
+
+- Come si imposta un integrale con più valori assoluti, per esempio $\int_0^3(\vert x-1\vert + \vert x-2\vert)\,dx$?
+
+- Scrivi la formula di integrazione per parti in forma differenziale $\int f\,dg$. Quale tra $f$ e $g$ si deriva?
+
+- Per $\int P_n(x)\,f(x)\,dx$ con $f$ seno, coseno o esponenziale, quale fattore si deriva e perché? Quanti passi servono?
+
+- Come si imposta $\int e^x\sin x\,dx$? Che cosa significa scelta coerente al secondo passo e che cosa succede se si cambia?
+
+- Come si integra $\int\log x\,dx$ e $\int x^m(\log x)^n\,dx$? Quale fattore si prende come $f$ e quale come $g'$?
+
+- Come si imposta $\int x\arctan x\,dx$? Perché $\arctan x$ si prende come $f$?

@@ -479,7 +479,7 @@ $$
 - $o(x^{2n+2})$: il resto, con un grado in più di quello che dice Peano: il termine successivo ha grado $2n+3$ e il termine di grado $2n+2$ vale $0$.
 - La tesi: più termini si tengono, più il polinomio aderisce al seno vicino a $0$ (i grafici si schiacciano sul seno).
 
-**Esempio (nostro).** In $x = 0.5$: $\sin 0.5 = 0.479426$; $T_1 = 0.5$ (errore $2 \cdot 10^{-2}$); $T_3 = 0.479167$ (errore $3 \cdot 10^{-4}$); $T_5 = 0.479427$ (errore $2 \cdot 10^{-7}$).
+**Esempio (nostro).** In $x = 0.5$: $\sin 0.5 = 0.479426$; $T_1 = 0.5$ (errore $2 \cdot 10^{-2}$); $T_3 = 0.479167$ (errore $3 \cdot 10^{-4}$); $T_5 = 0.479427$ (errore $2 \cdot 10^{-6}$).
 
 > [!question]- Prova: quale polinomio ha $\sin x \approx x - \frac{x^3}6$?
 > Quello con $n=1$ nella formula della slide, cioè $T_3$.
@@ -993,6 +993,258 @@ Il coefficiente di $x^3$ è $\frac{4e^3}{3}$.
 > [!question]- Prova: quanto vale la retta tangente in $x = 1$?
 > $y = 2 + 3(x - 1)$, cioè $y = 3x - 1$.
 
+## Dal libro
+
+Integrazioni dal testo di Bramanti, Pagani, Salsa, *Analisi matematica 1*, cap. 4, §7. Il lessico del prof resta quello delle sezioni sopra; qui c'è ciò che le slide non dicono o dicono senza prova.
+
+### Il differenziale (libro, p. 208-210)
+
+> [!abstract] Definizione (differenziale)
+> Sia $f$ derivabile in $x_0$ e sia $dx$ un incremento piccolo di $x_0$. L'incremento della funzione è $\Delta f = f(x_0 + dx) - f(x_0)$. Il **differenziale** di $f$ in $x_0$ è
+> $$
+> df(x_0) = f'(x_0)\,dx,
+> $$
+> cioè la variazione calcolata lungo la retta tangente al posto di quella lungo il grafico. Vale
+> $$
+> \Delta f = df(x_0) + o(dx) \quad \text{per } dx \to 0.
+> $$
+> Le regole di calcolo sono quelle della derivata: $d(f \pm g) = df \pm dg$, $d(fg) = g\,df + f\,dg$, $d\!\left(\dfrac fg\right) = \dfrac{g\,df - f\,dg}{g^2}$. Inoltre $\dfrac{df}{f} = d\log\vert f\vert$ si chiama differenziale logaritmico di $f$.
+
+**Leggila così**
+- $dx$ è un numero piccolo, positivo o negativo: è lo spostamento orizzontale da $x_0$. $\Delta f$ è la variazione vera di $f$, $df$ è quella che si avrebbe se il grafico fosse la tangente.
+- La scrittura $\Delta f = df + o(dx)$ è la derivabilità riscritta (slide 12): se si divide per $dx$ si ritrova $\frac{\Delta f}{dx} \to f'(x_0)$. Il libro ci arriva scrivendo $\frac{\Delta f}{dx} = f'(x_0) + \varepsilon(dx)$ con $\varepsilon(dx) \to 0$ e poi moltiplicando per $dx$: l'errore è $dx\cdot\varepsilon(dx)$, che è $o(dx)$.
+- Si dice anche «$\Delta f \approx df$ al primo ordine, vicino a $x_0$». Primo ordine vuol dire che l'errore è trascurabile rispetto a $dx$.
+- Il simbolo $o(\cdot)$ è quello della slide 9: $f = o(g)$ per $x \to x_0$ se $\frac fg \to 0$. Per $g$ infinitesima significa che $f$ è un infinitesimo di ordine superiore.
+
+**Esempio (libro, p. 210).** $f(x) = \sqrt{1+x}$ con $x_0 = 0$, quindi $dx = x$: $f'(x) = \frac{1}{2\sqrt{1+x}}$ e $f'(0) = \frac12$, da cui $\sqrt{1+x} - 1 \approx \frac12 x$, cioè $\sqrt{1+x} = 1 + \frac12 x + o(x)$. In generale, per $f(x) = (1+x)^\alpha$ si ha $f'(0) = \alpha$ e quindi $(1+x)^\alpha - 1 \approx \alpha x$ al primo ordine.
+
+**Applicazioni (libro, p. 211-212).**
+- Piccole oscillazioni del pendolo: l'equazione $\theta'' = -\frac gl\sin\theta$ è difficile; per $\theta$ piccolo si usa $\sin\theta \approx \theta$ e si studia $\theta'' = -\frac gl\theta$, che ha soluzioni $\theta(t) = A\cos(\omega t + \theta_0)$ con $\omega^2 = \frac gl$.
+- Energia relativistica: l'energia di una particella di massa a riposo $m_0$ e velocità $v$ è $E = \dfrac{m_0c^2}{\sqrt{1 - v^2/c^2}}$, con $c$ velocità della luce. Per $\frac vc$ piccolo si applica $(1+x)^\alpha \approx 1 + \alpha x$ con $x = -\frac{v^2}{c^2}$ e $\alpha = -\frac12$: $E \approx m_0c^2\left(1 + \frac{v^2}{2c^2}\right) = m_0c^2 + \frac12 m_0v^2$. Il primo addendo è l'energia a riposo, il secondo l'energia cinetica classica.
+
+> [!question]- Prova: cosa dice $\Delta f = df + o(dx)$ e come si legge in termini di rapporto incrementale?
+> Dividendo per $dx$: $\frac{\Delta f}{dx} = f'(x_0) + o(1)$, cioè il rapporto incrementale tende alla derivata. È la derivabilità in $x_0$.
+
+### Asintotico e o piccolo (libro, Teor. 4.15, p. 212-213)
+
+> [!abstract] Teorema (libro)
+> Sia $g$ non nulla in un intorno di $x_0$ (escluso al più $x_0$). Per $x \to x_0$:
+> $$
+> f(x) \sim g(x) \iff f(x) = g(x) + o(g(x)).
+> $$
+
+> [!note]- Dimostrazione (libro, p. 212, lasciata come esercizio)
+> Per definizione $f \sim g$ vuol dire $\frac{f(x)}{g(x)} \to 1$. Sottraendo $1$, questo equivale a $\frac{f(x)}{g(x)} - 1 \to 0$, cioè $\frac{f(x) - g(x)}{g(x)} \to 0$. Per la definizione di $o$ questa è esattamente $f(x) - g(x) = o(g(x))$, cioè $f = g + o(g)$. Ogni passaggio è un'equivalenza, quindi vale in entrambi i versi.
+
+**Leggila così**
+- Il limite notevole $\sin x \sim x$ si legge $\sin x = x + o(x)$, che è la forma della slide 15; $1 - \cos x \sim \frac12 x^2$ si legge $1 - \cos x = \frac12x^2 + o(x^2)$, cioè $\cos x = 1 - \frac12 x^2 + o(x^2)$.
+- L'uguaglianza con $o$ si può ordinare e riscrivere a piacere, spostando termini da un membro all'altro. La relazione asintotica no.
+
+**Avvertenza (libro, p. 213).** Da $1 - \cos x \sim \frac12 x^2$ non segue $\cos x \sim 1 - \frac12 x^2$ come informazione utile. Per $x \to 0$ si ha $1 - \frac12x^2 \sim 1$, quindi $\cos x \sim 1 - \frac12x^2$ dice solo $\cos x \to 1$, ed è vera anche $\cos x \sim 1 + 40x^{13}$. Per questo nei conti si usa lo sviluppo con $o$, non la stima asintotica.
+
+> [!question]- Prova: da $1 - \cos x \sim \frac12 x^2$ si può scrivere $\cos x \sim 1 - \frac12 x^2$ e dedurne qualcosa di nuovo?
+> Si può scrivere, ma non dice niente più di $\cos x \to 1$, perché per $x \to 0$ anche $1 - \frac12x^2 \sim 1$.
+
+### Il polinomio di MacLaurin: grado e coerenza (libro, Teor. 4.16, p. 214)
+
+> [!abstract] Teorema (libro, polinomio di MacLaurin)
+> Se $f$ è derivabile $n$ volte in $0$, esiste uno e un solo polinomio $T_n$ di grado $\le n$ con $T_n^{(k)}(0) = f^{(k)}(0)$ per $k = 0, \ldots, n$, ed è $T_n(x) = \sum_{k=0}^n \frac{f^{(k)}(0)}{k!}x^k$.
+
+**Leggila così**
+- Perché il grado deve essere almeno $n$: la derivata $n$-esima di un polinomio di grado minore di $n$ è identicamente nulla, quindi non potrebbe essere uguale a $f^{(n)}(0)$ in generale. Per questo si cerca un polinomio di grado $\le n$ con $n + 1$ coefficienti liberi.
+- Il grado di $T_n$ è $n$ solo se $f^{(n)}(0) \neq 0$ (stessa osservazione della slide 20).
+- Controllo dimensionale: se $f$ è una lunghezza e $x$ un tempo, $f^{(k)}$ è lunghezza diviso tempo alla $k$, quindi ogni termine $\frac{f^{(k)}(0)}{k!}x^k$ è una lunghezza. È un buon modo per accorgersi di un termine scritto male.
+
+**Unicità dello sviluppo (complemento mio, il libro la usa senza enunciarla).** Se $f$ è derivabile $n$ volte in $x_0$ e $f(x) = P(x) + o((x-x_0)^n)$ con $P$ polinomio di grado $\le n$, allora $P = T_n$. Quindi il polinomio di un'uguaglianza con resto $o((x-x_0)^n)$ è sempre il polinomio di Taylor, e i suoi coefficienti si possono leggere direttamente. Per la prova si sottrae la formula di Peano: $P - T_n = o((x-x_0)^n)$; un polinomio $Q$ di grado $\le n$ con $Q(x) = o((x - x_0)^n)$ è nullo, perché se $c_m(x-x_0)^m$ fosse il suo termine non nullo di grado minimo ($m \le n$) il rapporto $\frac{Q(x)}{(x-x_0)^m}$ tenderebbe a $c_m \neq 0$ e non a $0$.
+
+> [!question]- Prova: perché un polinomio di grado $< n$ non può avere derivata $n$-esima uguale a $f^{(n)}(0) \neq 0$?
+> Perché la sua derivata $n$-esima è la funzione nulla: derivando un polinomio di grado $d$ si arriva al grado $d - 1$ e poi a una costante, e alla derivata successiva a $0$.
+
+### Peano per ogni $n$ (libro, p. 215-216)
+
+> [!abstract] Teorema (libro, Teor. 4.17-4.18)
+> Se $f : (a,b) \to \mathbb{R}$ è derivabile $n$ volte in $x_0$, allora $f(x) = T_n(x) + o((x-x_0)^n)$ per $x \to x_0$. Per $x_0 = 0$ è la formula di MacLaurin (Teor. 4.17), per $x_0$ qualunque quella di Taylor (Teor. 4.18).
+
+**Leggila così**
+- La slide 27 dimostra solo $n = 2$ e il caso generale non c'è. Qui sotto c'è l'induzione del libro.
+- Serve la relazione tra i polinomi di $f$ e di $f'$: derivando $T_{n,f}(x) = \sum_{k=0}^n\frac{f^{(k)}(0)}{k!}x^k$ si ottiene $\sum_{k=1}^n\frac{f^{(k)}(0)}{(k-1)!}x^{k-1}$, che con $j = k - 1$ è $\sum_{j=0}^{n-1}\frac{(f')^{(j)}(0)}{j!}x^j = T_{n-1,f'}(x)$. Il polinomio derivato è il polinomio della derivata, di un ordine in meno.
+
+> [!note]- Dimostrazione (libro, p. 215-216)
+> Si lavora con centro $0$; il caso generale si ottiene traslando.
+>
+> Base: $n = 1$ è la definizione di derivata (slide 12).
+>
+> Passo: si suppone vera la formula per ogni funzione derivabile $n - 1$ volte in $0$ e sia $f$ derivabile $n$ volte in $0$. Bisogna provare
+> $$
+> \lim_{x \to 0}\frac{f(x) - T_{n,f}(x)}{x^n} = 0.
+> $$
+> Numeratore e denominatore tendono a $0$ ($f$ è continua in $0$ e $T_{n,f}(0) = f(0)$) e sono derivabili in un intorno di $0$ (esiste $f^{(n)}(0)$, quindi $f'$ esiste attorno a $0$), con derivata del denominatore $nx^{n-1} \neq 0$ per $x \neq 0$. Per De L'Hôpital basta calcolare
+> $$
+> \lim_{x \to 0}\frac{f'(x) - T_{n,f}'(x)}{nx^{n-1}} = \frac1n\lim_{x \to 0}\frac{f'(x) - T_{n-1,f'}(x)}{x^{n-1}}.
+> $$
+> La funzione $f'$ è derivabile $n - 1$ volte in $0$, quindi per l'ipotesi di induzione $f'(x) = T_{n-1,f'}(x) + o(x^{n-1})$, cioè l'ultimo limite vale $0$. Per De L'Hôpital anche il limite di partenza vale $0$.
+
+> [!question]- Prova: perché la formula di Peano vale per $n$ se $f$ è derivabile $n$ volte in $0$, anche senza continuità delle derivate?
+> Nella prova si usa solo che $f'$ è derivabile $n-1$ volte in $0$ e che $f$ è derivabile in un intorno; la continuità di $f^{(n)}$ non entra mai.
+
+### Sinh e cosh, e il quadro completo (libro, p. 216)
+
+> [!abstract] Sviluppi aggiuntivi (libro)
+> Per $x \to 0$, con $\operatorname{Sh} x = \frac{e^x - e^{-x}}2$ e $\operatorname{Ch} x = \frac{e^x + e^{-x}}2$ (seno e coseno iperbolico):
+> $$
+> \operatorname{Sh} x = x + \frac{x^3}{3!} + \frac{x^5}{5!} + \ldots + \frac{x^{2n+1}}{(2n+1)!} + o(x^{2n+1}),
+> $$
+> $$
+> \operatorname{Ch} x = 1 + \frac{x^2}{2!} + \frac{x^4}{4!} + \ldots + \frac{x^{2n}}{(2n)!} + o(x^{2n}).
+> $$
+
+**Leggila così**
+- Sono quelli di $\sin$ e $\cos$ senza l'alternanza dei segni: i coefficienti sono tutti positivi, perché le derivate di $\operatorname{Sh}$ e $\operatorname{Ch}$ in $0$ valgono $0$ o $1$, mai $-1$.
+- Si ottengono anche da quello di $e^x$: i termini di grado pari di $e^x$ e $e^{-x}$ si sommano e quelli di grado dispari si cancellano in $\operatorname{Ch}$, il contrario in $\operatorname{Sh}$.
+- Verifica: $\operatorname{Sh} x = x + \frac{x^3}6 + \frac{x^5}{120} + o(x^5)$ e $\operatorname{Ch} x = 1 + \frac{x^2}2 + \frac{x^4}{24} + o(x^4)$ (controllati con sympy).
+
+> [!question]- Prova: lo sviluppo di $\operatorname{Ch} x$ fino a $x^2$?
+> $\operatorname{Ch} x = 1 + \frac{x^2}{2} + o(x^2)$.
+
+### Lagrange: dimostrazione (libro, p. 220)
+
+> [!abstract] Teorema (libro, Teor. 4.19)
+> Sia $f$ derivabile $n+1$ volte e $x_0$ un punto del dominio. Per ogni $x$ esiste $\xi$ compreso tra $x_0$ e $x$ con
+> $$
+> f(x) = T_{n,x_0}(x) + \frac{f^{(n+1)}(\xi)}{(n+1)!}(x - x_0)^{n+1}.
+> $$
+> Il libro lo enuncia su $[a,b]$ con $f$ derivabile $n+1$ volte in $[a,b]$; la slide 29 su $(a,b)$. Cambia solo il trattamento degli estremi.
+
+> [!note]- Dimostrazione per $n = 1$ (libro, p. 220)
+> Si pone $x_0 = a$ e $x = b$ per comodità. Si cerca $\xi \in (a,b)$ con $f(b) = f(a) + f'(a)(b-a) + \frac12f''(\xi)(b-a)^2$.
+> Si definisce il numero $k$ da $f(b) - \{f(a) + f'(a)(b-a)\} = k(b-a)^2$ (il resto, diviso per $(b-a)^2$) e la funzione
+> $$
+> g(x) = f(b) - f(x) - f'(x)(b - x) - k(b-x)^2.
+> $$
+> Si ha $g(b) = f(b) - f(b) - 0 - 0 = 0$ e $g(a) = f(b) - f(a) - f'(a)(b-a) - k(b-a)^2 = 0$ per la definizione di $k$. Per il teorema di Rolle esiste $\xi \in (a,b)$ con $g'(\xi) = 0$. Derivando,
+> $$
+> g'(x) = -f'(x) - f''(x)(b-x) + f'(x) + 2k(b-x) = (b-x)\bigl[2k - f''(x)\bigr].
+> $$
+> Da $g'(\xi) = 0$ e $\xi \neq b$ segue $k = \frac12f''(\xi)$, e sostituendo nella definizione di $k$ si ottiene la tesi.
+
+> [!note]- Dimostrazione per $n$ qualunque (libro, p. 220)
+> Stesso schema. Con $x_0 = a$, $x = b$, si definisce $k$ da $f(b) - T_{n,a}(b) = k(b-a)^{n+1}$ e
+> $$
+> g(x) = f(b) - \sum_{j=0}^n\frac{f^{(j)}(x)}{j!}(b-x)^j - k(b-x)^{n+1}.
+> $$
+> Anche qui $g(b) = f(b) - f(b) = 0$ (tutti i termini della somma e quello con $k$ si annullano per $x = b$, tranne $j = 0$, che vale $f(b)$) e $g(a) = f(b) - T_{n,a}(b) - k(b-a)^{n+1} = 0$ per la definizione di $k$. Per il teorema di Rolle esiste $\xi \in (a,b)$ con $g'(\xi) = 0$.
+> Si deriva $g$. Il termine $j$ della somma ha derivata $\frac{f^{(j+1)}(x)}{j!}(b-x)^j - \frac{f^{(j)}(x)}{(j-1)!}(b-x)^{j-1}$ per $j \ge 1$ (regola del prodotto, la derivata di $(b-x)^j$ è $-j(b-x)^{j-1}$), e $f'(x)$ per $j = 0$. Chiamando $A_j = \frac{f^{(j+1)}(x)}{j!}(b-x)^j$, la derivata della somma è $f'(x) + \sum_{j=1}^n (A_j - A_{j-1})$ con $A_0 = f'(x)$: la somma è telescopica e vale $A_n$. Con il segno meno in testa,
+> $$
+> g'(x) = -\frac{f^{(n+1)}(x)}{n!}(b-x)^n + k(n+1)(b-x)^n.
+> $$
+> L'ultimo addendo viene da $-k(b-x)^{n+1}$. Da $g'(\xi) = 0$ e $\xi \neq b$ si ricava $k = \frac{f^{(n+1)}(\xi)}{(n+1)!}$, che inserito nella definizione di $k$ dà la tesi. (Controllato con sympy per $n = 2$: $g'(x) = \frac12(b-x)^2\bigl[6k - f'''(x)\bigr]$.)
+
+**Leggila così**
+- Rolle serve al posto di Lagrange perché $g$ vale $0$ in $a$ e in $b$: è la stessa tecnica con cui si prova il teorema del valor medio.
+- $g$ è definita facendo muovere il punto $x_0$ lungo l'intervallo: al posto del centro fisso compare $x$ nelle derivate, e il resto $k(b-x)^{n+1}$ è costruito per far tornare $g(a) = 0$.
+- Per $n = 0$ la formula diventa $f(b) = f(a) + f'(\xi)(b-a)$: è il teorema di Lagrange, e la dimostrazione ricalca quella.
+
+### Stima dell'errore: il circolo vizioso di $\sqrt e$ (libro, p. 218-219)
+
+> [!abstract] Stima dell'errore (libro)
+> Se $\vert f^{(n+1)}(t)\vert \le M$ per ogni $t$ tra $x_0$ e $x$, allora
+> $$
+> \vert f(x) - T_{n,x_0}(x)\vert \le \frac{M}{(n+1)!}\,\vert x - x_0\vert^{n+1}.
+> $$
+
+**Esempio (libro, p. 218-219).** Si approssima $\sqrt e = e^{1/2}$ con $T_3\!\left(\frac12\right) = 1 + \frac12 + \frac18 + \frac1{48} = \frac{79}{48}$. L'errore è $\frac{e^\xi}{4!}\left(\frac12\right)^4$ con $\xi \in \left(0, \frac12\right)$. Per stimarlo non si può usare $e^\xi \le \sqrt e$, perché è proprio il numero che si vuole calcolare: sarebbe circolare. Si usa un numero più grande e noto: $e^\xi \le e^{1/2} < \sqrt3$ (perché $e < 3$). Allora
+$$
+\left\vert\sqrt e - \frac{79}{48}\right\vert \le \frac{\sqrt3}{4!\cdot2^4} \approx 0.0045.
+$$
+Il valore vero dell'errore è $1.64872 - 1.64583 = 0.00289$, quindi la stima è corretta e non fortissima. Il prof, nella slide 30, maggiora con $e^t \le 3$ senza passare da $\sqrt e$: è lo stesso accorgimento.
+
+> [!question]- Prova: perché per stimare $\sqrt e$ con Lagrange non si maggiora $e^\xi$ con $\sqrt e$?
+> Perché si userebbe il valore che si sta cercando di approssimare: serve un maggiorante noto, come $3$ o $\sqrt3$.
+
+### Taylor e convessità (libro, p. 221)
+
+> [!abstract] Proposizione (libro, 7.12)
+> Se $f$ è derivabile due volte in $(a,b)$ e $f''(x) \ge 0$ per ogni $x \in (a,b)$, allora per ogni $x_0, x \in (a,b)$
+> $$
+> f(x) \ge f(x_0) + f'(x_0)(x - x_0).
+> $$
+> Se $f'' \le 0$ vale $\le$.
+
+**Leggila così**
+- Si usa Lagrange con $n = 1$: $f(x) = f(x_0) + f'(x_0)(x-x_0) + \frac12f''(\xi)(x-x_0)^2$.
+- L'ultimo termine è $\ge 0$ perché $f''(\xi) \ge 0$ e il quadrato è non negativo. Quindi togliendolo resta la disuguaglianza.
+- È un'altra prova che una funzione convessa sta sopra le sue tangenti (slide 64, 65): qui per via del resto di Lagrange, anziché dalla monotonia di $f'$. Si veda [Convessità](/uni/analisi-1/convessita/).
+
+> [!question]- Prova: come si ricava $e^x \ge 1 + x$ con Lagrange?
+> Con $n = 1$, $x_0 = 0$: $e^x = 1 + x + \frac12e^\xi x^2 \ge 1 + x$ perché $e^\xi > 0$.
+
+### Criterio dei punti stazionari con le derivate successive (libro, complemento 8, p. 228)
+
+> [!abstract] Teorema (libro)
+> Sia $f$ derivabile quante volte serve in $x_0$, con $f'(x_0) = 0$, e sia $n$ il più piccolo intero con $f^{(n)}(x_0) \neq 0$ (il primo indice con derivata non nulla, $n \ge 2$).
+> - Se $n$ è pari, $x_0$ è un estremo relativo: un massimo se $f^{(n)}(x_0) < 0$, un minimo se $f^{(n)}(x_0) > 0$.
+> - Se $n$ è dispari, $x_0$ non è un estremo.
+
+> [!note]- Dimostrazione
+> Per Peano, con le derivate da $1$ a $n-1$ nulle in $x_0$: $f(x) - f(x_0) = \frac{f^{(n)}(x_0)}{n!}(x-x_0)^n + o((x-x_0)^n) = (x-x_0)^n\left[\frac{f^{(n)}(x_0)}{n!} + o(1)\right]$. Il termine tra parentesi quadre tende a $\frac{f^{(n)}(x_0)}{n!} \neq 0$, quindi vicino a $x_0$ ha il segno di $f^{(n)}(x_0)$. Se $n$ è pari, $(x-x_0)^n \ge 0$ da entrambi i lati: $f(x) - f(x_0)$ ha segno costante, uguale a quello di $f^{(n)}(x_0)$, quindi minimo se positivo e massimo se negativo. Se $n$ è dispari, $(x-x_0)^n$ cambia segno attraversando $x_0$ e quindi anche $f(x) - f(x_0)$: non c'è estremo.
+
+**Leggila così**
+- È il criterio $f'' > 0 \Rightarrow$ minimo, $f'' < 0 \Rightarrow$ massimo, esteso al caso $f''(x_0) = 0$ in cui il criterio normale tace.
+- $n = 3$ è il flesso a tangente orizzontale come $x^3$.
+
+**Esempio.** $f(x) = \cos x - 1 + \frac{x^2}2$ in $x_0 = 0$. Si ha $f'(0) = f''(0) = f'''(0) = 0$ e $f^{(4)}(0) = 1 > 0$. Il primo indice è $n = 4$, pari, con derivata positiva: minimo relativo (lo sviluppo è $f(x) = \frac{x^4}{24} + o(x^4)$). Con $f(x) = x^4$ è $n = 4$, minimo; con $f(x) = x^3$ è $n = 3$, nessun estremo.
+
+> [!question]- Prova: $f'(x_0) = f''(x_0) = 0$ e $f'''(x_0) = 5$. Che punto è $x_0$?
+> Il primo indice non nullo è $n = 3$, dispari: $x_0$ non è un estremo (è un flesso a tangente orizzontale).
+
+### Il metodo di Newton (libro, p. 221-225)
+
+> [!abstract] Metodo di Newton
+> Per risolvere $f(x) = 0$ in $[a,b]$ si costruisce una successione per ricorrenza: si fissa $x_0$ e poi
+> $$
+> x_{n+1} = x_n - \frac{f(x_n)}{f'(x_n)}.
+> $$
+> Idea: al posto di $f$ si prende la retta tangente al grafico in $(x_n, f(x_n))$, di equazione $y = f(x_n) + f'(x_n)(x - x_n)$, e si risolve $y = 0$; la soluzione è $x_{n+1}$. In pratica si «linearizza» l'equazione, come nel differenziale.
+
+> [!abstract] Teorema (libro, Teor. 4.20)
+> Sia $f : [a,b] \to \mathbb{R}$ derivabile due volte e valga:
+> 1. $f(a)\,f(b) < 0$;
+> 2. $f'$ e $f''$ hanno segno costante in $[a,b]$ ($f'$ mai nulla);
+> 3. $f(a)\,f''(a) > 0$.
+>
+> Allora esiste un solo $c \in (a,b)$ con $f(c) = 0$, e la successione $x_0 = a$, $x_{n+1} = x_n - \frac{f(x_n)}{f'(x_n)}$ converge a $c$ per difetto (crescendo, $x_n < c$). Se invece vale $f(b)\,f''(b) > 0$, la successione con $x_0 = b$ converge a $c$ per eccesso (decrescendo).
+
+**Leggila così**
+- Condizione 1: $f$ cambia segno, quindi per il teorema degli zeri c'è almeno una radice in $(a,b)$.
+- Condizione 2: $f$ è strettamente monotona (quindi la radice è una sola) e di concavità costante (il grafico non ha flessi in $[a,b]$).
+- Condizione 3: serve a scegliere da quale estremo partire. Il punto di partenza giusto è quello in cui $f$ e $f''$ hanno lo stesso segno: la tangente in quel punto taglia l'asse $x$ senza scavalcare la radice.
+- Le condizioni 1 e 2 implicano già la 3 oppure la 3'. $f''$ ha lo stesso segno in $a$ e in $b$ per la 2, mentre $f$ ha segni opposti per la 1: quindi $f(a)f''(a) > 0$ oppure $f(b)f''(b) > 0$. Il metodo si può usare tutte le volte che valgono 1 e 2: si sceglie solo da quale estremo partire. La 2 è meno restrittiva di quanto sembri: basta prendere $[a,b]$ abbastanza piccolo.
+- Se si parte dall'estremo sbagliato il teorema non garantisce niente: la tangente può mandare $x_1$ fuori da $[a,b]$.
+
+> [!note]- Dimostrazione (libro, p. 223-224)
+> Esistenza e unicità dello zero: $f$ è continua e per la 1 cambia segno, quindi per il teorema degli zeri ha uno zero $c \in (a,b)$. Poiché $f'$ ha segno costante e non nullo, $f$ è strettamente monotona, quindi non può annullarsi in due punti: $c$ è unico.
+>
+> Se $x_n$ converge, converge a $c$: se $x_n \to \beta \in [a,b]$, passando al limite in $x_{n+1} = x_n - \frac{f(x_n)}{f'(x_n)}$, con $f$ e $f'$ continue ($f'$ è derivabile perché esiste $f''$) e $f'(\beta) \neq 0$, si ottiene $\beta = \beta - \frac{f(\beta)}{f'(\beta)}$, quindi $f(\beta) = 0$ e $\beta = c$.
+>
+> Monotonia. Si tratta il caso $f(a) < 0$ (l'altro è simmetrico). Allora $f(b) > 0$ per la 1; poiché $f'$ ha segno costante e $f(a) < 0 < f(b)$, è $f' > 0$ in $[a,b]$. Dalla 3, $f''(a) < 0$, e per la 2 $f'' < 0$ in tutto $[a,b]$. Si considera
+> $$
+> g(x) = x - \frac{f(x)}{f'(x)},\qquad x_{n+1} = g(x_n),\quad g(c) = c.
+> $$
+> Si ha $g'(x) = 1 - \frac{f'(x)^2 - f(x)f''(x)}{f'(x)^2} = \frac{f(x)f''(x)}{f'(x)^2}$. Per $x < c$ si ha $f(x) < 0$ (f crescente e $f(c) = 0$) e $f''(x) < 0$, quindi $g'(x) > 0$. In $x = c$ è $g'(c) = 0$. Dunque $g$ è strettamente crescente su $[a,c]$, perché la derivata è positiva e si annulla solo nell'estremo $c$. (Il libro scrive $g' > 0$ anche in $c$, che non è esatto, ma la conclusione non cambia.)
+>
+> Prova di $x_n < x_{n+1} < c$ per ogni $n$, per induzione. Per $n = 0$: $x_1 = a - \frac{f(a)}{f'(a)} > a = x_0$, perché $f(a) < 0$ e $f'(a) > 0$. Inoltre $a < c$ e $g$ è strettamente crescente su $[a,c]$, quindi $g(a) < g(c)$, cioè $x_1 < c$. Quindi $x_0 < x_1 < c$. Applicando $g$ a questa catena (i tre punti sono in $[a,c]$ dove $g$ conserva le disuguaglianze) si ottiene $g(x_0) < g(x_1) < g(c)$, cioè $x_1 < x_2 < c$, e così via.
+>
+> Quindi $x_n$ è monotona crescente e limitata superiormente da $c$, quindi convergente, e per quanto visto il limite è $c$.
+
+**Esempio (libro, p. 224-225).** Si risolve $e^{-x} = x$, cioè $f(x) = e^{-x} - x = 0$ su $[0,1]$. Si ha $f'(x) = -e^{-x} - 1 < 0$, $f''(x) = e^{-x} > 0$, $f(0) = 1 > 0$ e $f(1) = e^{-1} - 1 < 0$. Le condizioni 1 e 2 valgono e $f(0)f''(0) > 0$, quindi si parte da $x_0 = 0$ (qui $f$ è decrescente e convessa, e $x_n$ cresce). La ricorrenza è
+$$
+x_{n+1} = x_n + \frac{e^{-x_n} - x_n}{e^{-x_n} + 1} = \frac{x_n + 1}{1 + e^{x_n}}.
+$$
+I valori sono $x_1 = 0.5$, $x_2 = 0.566311$, $x_3 = 0.567143165$, $x_4 = 0.567143290$ (calcolati con sympy): già alla terza iterazione le prime sei cifre decimali sono stabili e la radice è $c = 0.5671432904\ldots$. Il libro scrive $e^{-x_4} - x_4 \approx 4.55\cdot10^{-7}$: il mio calcolo dà un residuo di circa $2\cdot10^{-7}$ per $x_3$ e circa $4\cdot10^{-15}$ per $x_4$: il numero del libro è dell'ordine di $x_3$ ma non coincide, quindi non l'ho riportato come valore vero.
+
+> [!question]- Prova: da quale estremo si parte con il metodo di Newton?
+> Dall'estremo in cui $f$ e $f''$ hanno lo stesso segno, cioè $f(x_0)f''(x_0) > 0$. Se valgono le ipotesi 1 e 2 uno dei due estremi va sempre bene.
+
 ## Esercizi tipo esame
 
 In una pagina a parte, dal più facile al livello del 30: [Formula di Taylor (esercizi)](/uni/analisi-1/formula-di-taylor-esercizi/).
@@ -1006,6 +1258,9 @@ In una pagina a parte, dal più facile al livello del 30: [Formula di Taylor (es
 - Sviluppare attorno a un punto sbagliato: $e^{2x+3}$ in $x_0 = 0$ non si ottiene sostituendo $y = 2x+3$ nello sviluppo di $e^y$ attorno a $0$, perché per $x = 0$ si ha $y = 3$.
 - Usare Peano per stimare un errore numerico in un punto: $o((x-x_0)^n)$ dice solo come l'errore va a zero, non quanto vale. Per la stima serve Lagrange.
 - Scrivere un polinomio di Taylor con centro $x_0 \neq 0$ in potenze di $x$ invece che di $(x - x_0)$.
+- Maggiorare l'errore di Lagrange con il valore che si vuole approssimare (per $\sqrt e$ con $e^\xi \le \sqrt e$): serve un maggiorante noto, come $3$ o $\sqrt3$ (libro, p. 219).
+- Con $f'(x_0) = 0$ e $f''(x_0) = 0$ concludere che non c'è estremo: va guardata la prima derivata non nulla, pari dà estremo e dispari no (libro, complemento 8).
+- Applicare Newton partendo dall'estremo sbagliato: si parte dove $f$ e $f''$ hanno lo stesso segno.
 - Errori del prof: il segno di $T_3$ di $\tan x$ ($+\frac13x^3$, non $-\frac13x^3$), la cifra $\frac3{4200}$ che va corretta con $\frac1{15360}$, il segno $-\frac{x^6}8$ nel cubo di $-\frac{x^2}2$ nel conto di $\log\cos x$.
 
 ## Domande
@@ -1037,3 +1292,17 @@ In una pagina a parte, dal più facile al livello del 30: [Formula di Taylor (es
 - Come si scrive il polinomio di Taylor di $\log x$ di ordine $3$ in $x_0 = 2$? Come si imposta lo sviluppo di una composizione come $\log(\cos x)$ e a che ordine si fermano i conti?
 
 - Se $f$ è continua e $f(x) = 3x^2 + o(x^2)$ per $x \to 0$, cosa si può dedurre su $f(0)$, $f'(0)$ e $f''(0)$? Cosa non si può dire e perché serve la continuità?
+
+- Cos'è il differenziale $df(x_0)$ di una funzione derivabile? Che relazione c'è con $\Delta f$ e con la retta tangente?
+
+- Enuncia il teorema sul legame tra $f \sim g$ e $f = g + o(g)$. Perché dallo sviluppo con $o$ si può passare a una stima asintotica ma non conviene fare il contrario?
+
+- Qual è lo sviluppo di MacLaurin di $\operatorname{Sh} x$ e di $\operatorname{Ch} x$? Che differenza c'è con quelli di $\sin$ e $\cos$?
+
+- Con quali ipotesi vale la formula di Taylor con resto di Peano di ordine $n$ e con quali quella di Lagrange? Cosa cambia nella tesi (dove sta $\xi$, cosa si sa dell'errore)?
+
+- Come si stima l'errore di $T_n(x)$ con Lagrange? Perché nel calcolo di $\sqrt e$ non si può maggiorare $e^\xi$ con $\sqrt e$?
+
+- Se $f'(x_0) = 0$ e la prima derivata non nulla in $x_0$ è quella di ordine $n$, che cosa si può dire di $x_0$ nei casi $n$ pari e $n$ dispari?
+
+- Qual è la ricorrenza del metodo di Newton e che interpretazione geometrica ha? Quali sono le ipotesi del teorema 4.20 e da quale estremo dell'intervallo si parte?

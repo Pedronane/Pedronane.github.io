@@ -387,7 +387,7 @@ Calcolare i seguenti integrali definiti. (<span class="src">p. 2</span>, <span c
 > $$
 > \int_{-1}^1g(x)\,dx = 0 \quad \text{per ogni } n.
 > $$
-> (Spezzando in $\int_{-1}^0 + \int_0^1$ e ponendo $x \to -x$ nel primo pezzo, i due integrali si annullano.)
+> (Spezzando in $\int_{-1}^0 + \int_0^1$ e ponendo $x \to -x$ nel primo pezzo, i due integrali si cancellano.)
 
 **2.5** $\displaystyle\int_0^{\pi/2}\frac{1}{\cos x + 2}\,dx$
 
@@ -543,6 +543,8 @@ $$
 > 3. **Sinistra**: $f'_-(0) = \alpha^2$.
 >
 > Serve $\alpha^2 = 2$ e, con $\alpha > 0$, $\alpha = \sqrt2$. Derivabile se e solo se $\alpha = \sqrt2$, $\beta = 0$.
+>
+> Nota: il testo chiede $\beta$ reale positivo, ma la continuità impone $\beta = 0$, che non è positivo. Quindi con $\beta > 0$ stretto non esiste nessuna coppia; la risposta attesa è $\alpha = \sqrt2$, $\beta = 0$, e la parola «positivi» vale solo per $\alpha$.
 
 ## Esercizio 5: limite con integrale
 

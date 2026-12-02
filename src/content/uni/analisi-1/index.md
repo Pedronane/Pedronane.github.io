@@ -83,8 +83,11 @@ Formato scritto sulle slide 4-5 del 14/9, con le correzioni a mano del prof (<sp
 | 17/11 | Taylor | o-piccolo, polinomio di Taylor ([Formula di Taylor](/uni/analisi-1/formula-di-taylor/)) |
 | 18/11 | Taylor | polinomi di MacLaurin, resto di Peano, stima dell'errore |
 | 23/11 | Taylor | calcolo dei limiti con Taylor |
+| 24-25/11 | integrali 1-24 | Archimede, somme inferiori e superiori, integrale di Riemann, criteri, proprietà, teorema della media: [Integrale di Riemann](/uni/analisi-1/integrale-di-riemann/) |
+| 30/11 | integrali 25-40 | funzione integrale, Teorema Fondamentale, primitive: [Funzione integrale e Teorema Fondamentale](/uni/analisi-1/funzione-integrale-e-teorema-fondamentale/), [Primitive e integrazione](/uni/analisi-1/primitive-e-integrazione/) |
+| 1/12 | integrali 41-56 | formula fondamentale, sostituzione, parti: [Primitive e integrazione](/uni/analisi-1/primitive-e-integrazione/) |
 
-Prossimo: studio di funzione (asintoti obliqui), poi integrali. L'esercitazione 6 (limiti, continuità, quiz) è svolta nel ripassone, pagine 6 e 7: <span class="src">Esercitazione 6</span>. Dal 28/10 le note nuove sono scritte come le slide. Le slide 34-54 e 56-60 dei limiti di funzioni (4.4 limiti delle funzioni elementari, polinomi e razionali, gerarchia degli infiniti per funzioni; 4.5 cambio di variabile; 4.6 dimostrazione dei limiti notevoli ed esempi), saltate dal prof il 20/10, le ha svolte il tutor nell'esercitazione 5 del 19/10: annotate in <span class="src">esercitazione 5, p. 3-29</span>, svolte in [Esercitazione 5 svolta](/uni/analisi-1/esercitazione-5-svolta/).
+Prossimo: integrali (razionali, volumi, impropri) e studio di funzione (asintoti obliqui). L'esercitazione 6 (limiti, continuità, quiz) è svolta nel ripassone, pagine 6 e 7: <span class="src">Esercitazione 6</span>. Dal 28/10 le note nuove sono scritte come le slide. Le slide 34-54 e 56-60 dei limiti di funzioni (4.4 limiti delle funzioni elementari, polinomi e razionali, gerarchia degli infiniti per funzioni; 4.5 cambio di variabile; 4.6 dimostrazione dei limiti notevoli ed esempi), saltate dal prof il 20/10, le ha svolte il tutor nell'esercitazione 5 del 19/10: annotate in <span class="src">esercitazione 5, p. 3-29</span>, svolte in [Esercitazione 5 svolta](/uni/analisi-1/esercitazione-5-svolta/).
 
 ## Argomenti
 
@@ -115,6 +118,10 @@ Il programma dalla slide 7 del 14/9 (quello completo è nel Syllabus su Esse3/Mo
    - [Convessità](/uni/analisi-1/convessita/) (derivate successive, convessità, flessi)
 6. Formula di Taylor: [Formula di Taylor](/uni/analisi-1/formula-di-taylor/) (o-piccolo, polinomio di Taylor e MacLaurin, resto di Peano, limiti)
 7. Integrali
+   - [Integrale di Riemann](/uni/analisi-1/integrale-di-riemann/) (somme inferiori e superiori, integrabilità, proprietà, media)
+   - [Funzione integrale e Teorema Fondamentale](/uni/analisi-1/funzione-integrale-e-teorema-fondamentale/)
+   - [Primitive e integrazione](/uni/analisi-1/primitive-e-integrazione/) (formula fondamentale, sostituzione, parti)
+   - [Tutoraggio 9 svolto](/uni/analisi-1/tutoraggio-9-svolto/)
 8. Serie numeriche
 9. Equazioni differenziali ordinarie
 
@@ -152,6 +159,9 @@ Pagine di esercizi per argomento:
   - [Massimi e minimi relativi (esercizi)](/uni/analisi-1/massimi-e-minimi-relativi-esercizi/)
   - [Convessità (esercizi)](/uni/analisi-1/convessita-esercizi/)
   - [Formula di Taylor (esercizi)](/uni/analisi-1/formula-di-taylor-esercizi/)
+  - [Integrale di Riemann (esercizi)](/uni/analisi-1/integrale-di-riemann-esercizi/)
+  - [Funzione integrale e Teorema Fondamentale (esercizi)](/uni/analisi-1/funzione-integrale-e-teorema-fondamentale-esercizi/)
+  - [Primitive e integrazione (esercizi)](/uni/analisi-1/primitive-e-integrazione-esercizi/)
 - <span class="src">Foglio 0 esercizi</span>: logica, insiemi, disequazioni ("per familiarizzare con il linguaggio").
 - <span class="src">Foglio 1 esercizi</span>: sup e inf di successioni e insiemi, grafici elementari, numeri complessi.
 - [Esercizi sup e inf](/uni/analisi-1/esercizi-sup-e-inf/): i nove insiemi della lavagna dell'esercitazione (gli stessi di <span class="src">Tutoraggio 3 complementi</span>) più l'esercizio 1 del III tutoraggio, con indizio e soluzione chiusi.
